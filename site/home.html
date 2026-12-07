@@ -1,49 +1,67 @@
 <main id="main" class="edo-landing">
   <section class="dango-hero" aria-labelledby="hero-title">
-    <svg class="dango-art" viewBox="0 0 1440 820" width="1440" height="820" aria-label="绘动产品亮点">
+    <svg class="dango-art" viewBox="0 0 1440 880" width="1440" height="880" aria-label="绘动产品亮点">
       <defs>
+        <radialGradient id="dango-body-shade" cx="45%" cy="28%" r="75%">
+          <stop offset="0" stop-color="#fffafc"/>
+          <stop offset="1" class="dango-dome-stop"/>
+        </radialGradient>
+        <radialGradient id="dango-shadow-shade">
+          <stop offset="0" class="dango-shadow-stop"/>
+          <stop offset="1" class="dango-shadow-stop" stop-opacity="0"/>
+        </radialGradient>
         <linearGradient id="dango-eye-shade" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" class="dango-eye-light"/>
           <stop offset="1" class="dango-eye-dark"/>
         </linearGradient>
         <symbol id="demo-dango" viewBox="0 0 180 150">
-          <path d="M9 117C9 74 40 33 88 30c47-3 82 31 84 75 2 29-29 37-78 37-50 0-85-4-85-25Z" fill="var(--hero-dome)" stroke="var(--hero-arc-stroke)" stroke-width="2"/>
-          <ellipse cx="66" cy="88" rx="10" ry="16" fill="var(--hero-eye)" transform="rotate(-9 66 88)"/>
-          <ellipse cx="105" cy="85" rx="10" ry="16" fill="var(--hero-eye)" transform="rotate(7 105 85)"/>
-          <ellipse cx="69" cy="80" rx="2.5" ry="3.5" fill="white"/>
-          <ellipse cx="107" cy="77" rx="2.5" ry="3.5" fill="white"/>
-          <ellipse cx="48" cy="103" rx="9" ry="5" fill="var(--hero-cheek)"/>
-          <ellipse cx="123" cy="100" rx="9" ry="5" fill="var(--hero-cheek)"/>
+          <g transform="translate(-61.2 -55.96) scale(.21)">
+            <use href="#dango-outline" stroke="var(--hero-arc-stroke)" stroke-width="8"/>
+            <g transform="translate(9 36) rotate(-8 720 526)">
+              <ellipse class="dango-cheek" cx="524" cy="596" rx="31" ry="19" transform="rotate(-4 524 596)"/>
+              <ellipse class="dango-cheek" cx="916" cy="596" rx="31" ry="19" transform="rotate(4 916 596)"/>
+              <use href="#dango-eye-art" x="618" y="526"/>
+              <use href="#dango-eye-art" x="822" y="526"/>
+            </g>
+          </g>
         </symbol>
-        <clipPath id="dango-art-floor"><rect x="-4000" width="9440" height="820"/></clipPath>
-      </defs>
-      <g clip-path="url(#dango-art-floor)" aria-hidden="true">
-        <rect class="dango-floor" x="-4000" y="786" width="9440" height="244"/>
-        <g class="dango-body">
-          <path d="M90 820C230 820 307.75 753.06 333.63 656.47A400 400 0 0 1 1106.37 656.47C1132.25 753.06 1210 820 1350 820V900H90Z"/>
-        </g>
-      </g>
-      <g class="dango-face" aria-hidden="true">
-        <ellipse class="dango-cheek" cx="552" cy="552" rx="35" ry="17" transform="rotate(12 552 552)"/>
-        <ellipse class="dango-cheek" cx="888" cy="552" rx="35" ry="17" transform="rotate(-12 888 552)"/>
-        <g transform="translate(630 503) rotate(-10)">
-          <g class="dango-eye">
-            <ellipse rx="38" ry="58" fill="url(#dango-eye-shade)"/>
-            <ellipse class="dango-glint" cx="10" cy="-25" rx="8.5" ry="12.5" fill="var(--hero-dome)"/>
+        <path id="dango-outline" fill="url(#dango-body-shade)" d="M720 376C916 376 1092 506 1092 654C1092 742 1048 808 964 830C892 848.8 806 852 720 852C634 852 548 848.8 476 830C392 808 348 742 348 654C348 506 524 376 720 376Z"/>
+        <g id="dango-eye-art">
+          <ellipse id="dango-eye-base" rx="41" ry="65" fill="url(#dango-eye-shade)"/>
+          <g id="dango-eye-reflection">
+            <ellipse cx="11" cy="-26" rx="10.5" ry="15" transform="rotate(-14 11 -26)" fill="#fffafc"/>
+            <circle cx="-10" cy="22" r="4" fill="#fffafc" opacity=".28"/>
           </g>
         </g>
-        <g transform="translate(810 503) rotate(10)">
-          <g class="dango-eye">
-            <ellipse rx="38" ry="58" fill="url(#dango-eye-shade)"/>
-            <ellipse class="dango-glint" cx="10" cy="-25" rx="8.5" ry="12.5" fill="var(--hero-dome)"/>
+      </defs>
+      <g aria-hidden="true">
+        <ellipse class="dango-shadow" cx="720" cy="856" rx="285" ry="18"/>
+        <g class="dango-body">
+          <use href="#dango-outline"/>
+          <g class="dango-face">
+            <ellipse class="dango-cheek" cx="524" cy="596" rx="31" ry="19" transform="rotate(-4 524 596)"/>
+            <ellipse class="dango-cheek" cx="916" cy="596" rx="31" ry="19" transform="rotate(4 916 596)"/>
+            <g transform="translate(618 526)">
+              <g class="dango-eye">
+                <use href="#dango-eye-base"/>
+                <use class="dango-glint" href="#dango-eye-reflection"/>
+              </g>
+            </g>
+            <g transform="translate(822 526)">
+              <g class="dango-eye">
+                <use href="#dango-eye-base"/>
+                <use class="dango-glint" href="#dango-eye-reflection"/>
+              </g>
+            </g>
           </g>
         </g>
       </g>
 
       <!-- 同心圆心 (720, 760)，内外半径 445 / 605，切角半径 20，扇区间隔 2.2°。 -->
       <a class="arc-sector" href="/docs/settings/" data-index="0" data-angle="-63.4167" aria-label="原生高性能">
+        <use class="arc-hit" href="#arc-sector-shape-0" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: -8.05px; --lift-y: -4.03px">
-          <path d="M 141.31 583.53 A 605 605 0 0 1 231.84 402.62 A 20 20 0 0 1 260.33 398.71 L 354.75 472.92 A 20 20 0 0 1 358.63 500.31 A 445 445 0 0 0 295.51 626.44 A 20 20 0 0 1 271.26 639.76 L 155.26 608.68 A 20 20 0 0 1 141.31 583.53 Z"/>
+          <path id="arc-sector-shape-0" d="M 141.31 583.53 A 605 605 0 0 1 231.84 402.62 A 20 20 0 0 1 260.33 398.71 L 354.75 472.92 A 20 20 0 0 1 358.63 500.31 A 445 445 0 0 0 295.51 626.44 A 20 20 0 0 1 271.26 639.76 L 155.26 608.68 A 20 20 0 0 1 141.31 583.53 Z"/>
           <text transform="translate(246.03 522.83) rotate(-63.4167)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">01</tspan>
             <tspan class="arc-label" x="0" y="8">原生高性能</tspan>
@@ -52,8 +70,9 @@
         </g>
       </a>
       <a class="arc-sector" href="/docs/tracking/" data-index="1" data-angle="-38.0500" aria-label="双源面捕">
+        <use class="arc-hit" href="#arc-sector-shape-1" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: -5.55px; --lift-y: -7.09px">
-          <path d="M 272.71 352.63 A 605 605 0 0 1 432.01 227.94 A 20 20 0 0 1 459.43 236.62 L 512.95 344.12 A 20 20 0 0 1 504.72 370.54 A 445 445 0 0 0 393.66 457.47 A 20 20 0 0 1 366.04 459.11 L 274.54 381.33 A 20 20 0 0 1 272.71 352.63 Z"/>
+          <path id="arc-sector-shape-1" d="M 272.71 352.63 A 605 605 0 0 1 432.01 227.94 A 20 20 0 0 1 459.43 236.62 L 512.95 344.12 A 20 20 0 0 1 504.72 370.54 A 445 445 0 0 0 393.66 457.47 A 20 20 0 0 1 366.04 459.11 L 274.54 381.33 A 20 20 0 0 1 272.71 352.63 Z"/>
           <text transform="translate(393.34 342.64) rotate(-38.0500)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">02</tspan>
             <tspan class="arc-label" x="0" y="8">双源面捕</tspan>
@@ -62,8 +81,9 @@
         </g>
       </a>
       <a class="arc-sector" href="/docs/models/" data-index="2" data-angle="-12.6833" aria-label="模型与表情">
+        <use class="arc-hit" href="#arc-sector-shape-2" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: -1.98px; --lift-y: -8.78px">
-          <path d="M 490.36 200.28 A 605 605 0 0 1 687.71 155.86 A 20 20 0 0 1 708.78 175.45 L 711.08 295.52 A 20 20 0 0 1 692.33 315.86 A 445 445 0 0 0 554.73 346.83 A 20 20 0 0 1 529.07 336.48 L 479.71 227.00 A 20 20 0 0 1 490.36 200.28 Z"/>
+          <path id="arc-sector-shape-2" d="M 490.36 200.28 A 605 605 0 0 1 687.71 155.86 A 20 20 0 0 1 708.78 175.45 L 711.08 295.52 A 20 20 0 0 1 692.33 315.86 A 445 445 0 0 0 554.73 346.83 A 20 20 0 0 1 529.07 336.48 L 479.71 227.00 A 20 20 0 0 1 490.36 200.28 Z"/>
           <text transform="translate(603.63 242.93) rotate(-12.6833)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">03</tspan>
             <tspan class="arc-label" x="0" y="8">模型与表情</tspan>
@@ -72,8 +92,9 @@
         </g>
       </a>
       <a class="arc-sector" href="/docs/binding/" data-index="3" data-angle="12.6833" aria-label="转换与绑定">
+        <use class="arc-hit" href="#arc-sector-shape-3" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: 1.98px; --lift-y: -8.78px">
-          <path d="M 752.29 155.86 A 605 605 0 0 1 949.64 200.28 A 20 20 0 0 1 960.29 227.00 L 910.93 336.48 A 20 20 0 0 1 885.27 346.83 A 445 445 0 0 0 747.67 315.86 A 20 20 0 0 1 728.92 295.52 L 731.22 175.45 A 20 20 0 0 1 752.29 155.86 Z"/>
+          <path id="arc-sector-shape-3" d="M 752.29 155.86 A 605 605 0 0 1 949.64 200.28 A 20 20 0 0 1 960.29 227.00 L 910.93 336.48 A 20 20 0 0 1 885.27 346.83 A 445 445 0 0 0 747.67 315.86 A 20 20 0 0 1 728.92 295.52 L 731.22 175.45 A 20 20 0 0 1 752.29 155.86 Z"/>
           <text transform="translate(836.37 242.93) rotate(12.6833)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">04</tspan>
             <tspan class="arc-label" x="0" y="8">转换与绑定</tspan>
@@ -82,8 +103,9 @@
         </g>
       </a>
       <a class="arc-sector" href="/docs/output/" data-index="4" data-angle="38.0500" aria-label="直播与导出">
+        <use class="arc-hit" href="#arc-sector-shape-4" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: 5.55px; --lift-y: -7.09px">
-          <path d="M 1007.99 227.94 A 605 605 0 0 1 1167.29 352.63 A 20 20 0 0 1 1165.46 381.33 L 1073.96 459.11 A 20 20 0 0 1 1046.34 457.47 A 445 445 0 0 0 935.28 370.54 A 20 20 0 0 1 927.05 344.12 L 980.57 236.62 A 20 20 0 0 1 1007.99 227.94 Z"/>
+          <path id="arc-sector-shape-4" d="M 1007.99 227.94 A 605 605 0 0 1 1167.29 352.63 A 20 20 0 0 1 1165.46 381.33 L 1073.96 459.11 A 20 20 0 0 1 1046.34 457.47 A 445 445 0 0 0 935.28 370.54 A 20 20 0 0 1 927.05 344.12 L 980.57 236.62 A 20 20 0 0 1 1007.99 227.94 Z"/>
           <text transform="translate(1046.66 342.64) rotate(38.0500)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">05</tspan>
             <tspan class="arc-label" x="0" y="8">直播与导出</tspan>
@@ -92,8 +114,9 @@
         </g>
       </a>
       <a class="arc-sector" href="/docs/api/" data-index="5" data-angle="63.4167" aria-label="开放 API">
+        <use class="arc-hit" href="#arc-sector-shape-5" aria-hidden="true"/>
         <g class="arc-tile" style="--lift-x: 8.05px; --lift-y: -4.03px">
-          <path d="M 1208.16 402.62 A 605 605 0 0 1 1298.69 583.53 A 20 20 0 0 1 1284.74 608.68 L 1168.74 639.76 A 20 20 0 0 1 1144.49 626.44 A 445 445 0 0 0 1081.37 500.31 A 20 20 0 0 1 1085.25 472.92 L 1179.67 398.71 A 20 20 0 0 1 1208.16 402.62 Z"/>
+          <path id="arc-sector-shape-5" d="M 1208.16 402.62 A 605 605 0 0 1 1298.69 583.53 A 20 20 0 0 1 1284.74 608.68 L 1168.74 639.76 A 20 20 0 0 1 1144.49 626.44 A 445 445 0 0 0 1081.37 500.31 A 20 20 0 0 1 1085.25 472.92 L 1179.67 398.71 A 20 20 0 0 1 1208.16 402.62 Z"/>
           <text transform="translate(1193.97 522.83) rotate(63.4167)" text-anchor="middle" aria-hidden="true">
             <tspan class="arc-number" x="0" y="-26">06</tspan>
             <tspan class="arc-label" x="0" y="8">开放 API</tspan>
@@ -115,7 +138,6 @@
       <div class="dango-action-panel">
         <div class="dango-copy">
           <h1 id="hero-title">让形象，<em>自在动起来。</em></h1>
-          <p>点选上方 150° 扇环，互动探索绘动核心亮点</p>
           <div class="landing-actions">
             <a class="home-primary" href="/buy/">购买绘动 <span aria-hidden="true">→</span></a>
             <a class="home-secondary" href="/docs/quickstart/">快速开始</a>
@@ -127,8 +149,10 @@
           <p class="sr-only" aria-live="polite"></p>
           <button class="feature-close" type="button" aria-label="关闭产品特点详情">×</button>
           <article data-feature="0" hidden>
-            <p class="feature-category">01 / 画质与负载</p>
-            <h2 tabindex="-1">原生高性能</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">原生高性能</h2>
+              <p class="feature-category">01 / 画质与负载</p>
+            </header>
             <p>面向 Windows 的原生渲染，可分别调整画质、渲染帧率和面捕工作帧率。</p>
             <ul>
               <li>渲染帧率（30 / 60 FPS）与面捕工作帧率（15 / 30 / 60 FPS）独立调节。</li>
@@ -138,8 +162,10 @@
             <a class="landing-link" href="/docs/settings/">查看设置与性能 →</a>
           </article>
           <article data-feature="1" hidden>
-            <p class="feature-category">02 / 摄像头与 iPhone</p>
-            <h2 tabindex="-1">双源面捕</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">双源面捕</h2>
+              <p class="feature-category">02 / 摄像头与 iPhone</p>
+            </header>
             <p>可选择普通摄像头，或通过局域网连接带 TrueDepth 的 iPhone，让 Live2D 形象跟随你的神态。</p>
             <ul>
               <li>摄像头可选 15 / 30 / 60 FPS，支持自然正脸矫正和低延迟参数平滑。</li>
@@ -149,8 +175,10 @@
             <a class="landing-link" href="/docs/tracking/">查看连接面捕 →</a>
           </article>
           <article data-feature="2" hidden>
-            <p class="feature-category">03 / 快捷管理</p>
-            <h2 tabindex="-1">模型与表情</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">模型与表情</h2>
+              <p class="feature-category">03 / 快捷管理</p>
+            </header>
             <p>在模型页整理 Live2D 模型、表情、动作快捷键和图层，回到控制台切换表情与动作。</p>
             <ul>
               <li>导入或重新扫描模型库。右键可重命名、重新生成封面或打开模型目录。</li>
@@ -160,8 +188,10 @@
             <a class="landing-link" href="/docs/models/">查看模型与表情 →</a>
           </article>
           <article data-feature="3" hidden>
-            <p class="feature-category">04 / 双层精调</p>
-            <h2 tabindex="-1">转换与绑定</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">转换与绑定</h2>
+              <p class="feature-category">04 / 双层精调</p>
+            </header>
             <p>先把面捕输入转换成通用参数，再用模型绑定调整当前形象的动作与表情。</p>
             <ul>
               <li>按来源保存 ARKit 系数转换，调整输入和输出范围、曲线中点并实时预览。</li>
@@ -171,8 +201,10 @@
             <a class="landing-link" href="/docs/binding/">查看转换与绑定 →</a>
           </article>
           <article data-feature="4" hidden>
-            <p class="feature-category">05 / OBS 与录制</p>
-            <h2 tabindex="-1">直播与导出</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">直播与导出</h2>
+              <p class="feature-category">05 / OBS 与录制</p>
+            </header>
             <p>通过 Spout2 把透明画面送入直播软件，也可在绘动中录制视频和导出图片。</p>
             <ul>
               <li>OBS 安装 Spout2 插件并启用 WebSocket 后，可在绘动中点击「添加到 OBS」。</li>
@@ -182,8 +214,10 @@
             <a class="landing-link" href="/docs/output/">查看直播输出与截图 →</a>
           </article>
           <article data-feature="5" hidden>
-            <p class="feature-category">06 / 互动扩展</p>
-            <h2 tabindex="-1">开放 API</h2>
+            <header class="feature-heading">
+              <h2 tabindex="-1">开放 API</h2>
+              <p class="feature-category">06 / 互动扩展</p>
+            </header>
             <p>API v2 提供本机共享内存与原生 WebSocket，可接入直播互动插件。</p>
             <ul>
               <li>从 Windows 只读共享内存 <code>Local\UtaeLive2D.State.v2</code> 逐帧读取最终参数。</li>

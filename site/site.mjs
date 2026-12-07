@@ -29,8 +29,10 @@ const hero = document.querySelector('.dango-hero');
 if (hero) setupDango(hero);
 
 function setupDango(hero) {
+ const art = hero.querySelector('.dango-art');
  const body = hero.querySelector('.dango-body');
  const face = hero.querySelector('.dango-face');
+ const shadow = hero.querySelector('.dango-shadow');
  const eyes = [...face.querySelectorAll('.dango-eye')].map(eye => [eye, eye.querySelector('.dango-glint')]);
  const sectors = [...hero.querySelectorAll('.arc-sector')];
  const angles = sectors.map(sector => Number(sector.dataset.angle));
@@ -39,6 +41,20 @@ function setupDango(hero) {
  const panels = [...popover.querySelectorAll('[data-feature]')];
  const announcement = popover.querySelector('[aria-live]');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const radians = degrees => degrees * Math.PI / 180;
+ const random = (min, max) => min + Math.random() * (max - min);
+ const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+ const spring = (stiffness, damping) => ({value: 0, velocity: 0, stiffness, damping});
+ const eyeAngle = spring(215, 18);
+ const eyeLift = spring(215, 18);
+ const eyeAttention = spring(215, 18);
+ const faceAngle = spring(90, 10.2);
+ const faceLift = spring(90, 10.2);
+ const faceTilt = spring(90, 10.2);
+ const bodyAngle = spring(56, 7.8);
+ const bodySquash = spring(56, 7.8);
+ const bodyHop = spring(56, 7.8);
+ const sectorGazes = angles.map(angle => ({angle, lift: .42 + .55 * Math.cos(radians(angle))}));
 
  let activeIndex = null;
  let hoveredControl = null;
@@ -46,20 +62,34 @@ function setupDango(hero) {
  let openingControl = null;
  let restoringFocus = false;
  let gazedIndex = null;
+ let pointerGaze = null;
+ let pointerUntil = 0;
  const indexOf = control => control ? Number(control.dataset.index) : null;
- const aimedIndex = () => activeIndex ?? indexOf(hoveredControl ?? focusedControl);
+ const controlIndex = () => activeIndex ?? indexOf(hoveredControl);
 
- let patrolIndex = 0;
- let direction = 1;
- let patrolTime = 0;
- let currentAngle = 0;
- let velocity = 0;
+ let idleTime = 0;
+ let idleAngle = 0;
+ let nextGlance = .68;
+ let lookBack = null;
+ let microAngle = 0;
+ let nextMicroGlance = .25;
+ let wasAiming = false;
  let elapsed = 0;
- let blinkAt = 3 + Math.random() * 2;
- let jumpAt = -Infinity;
+ let blinkAt = -Infinity;
+ let nextBlink = random(2, 4.4);
+ let doubleBlink = false;
+ let hopAt = -Infinity;
+ let hopStrength = 0;
+ let hopLaunched = true;
+ let cheerAt = -Infinity;
  let frame = 0;
- let lastFrame = 0;
+ let lastFrame = null;
  let inView = true;
+
+ function stepSpring(state, target, step) {
+  state.velocity += ((target - state.value) * state.stiffness - state.velocity * state.damping) * step;
+  state.value += state.velocity * step;
+ }
 
  function highlight(index) {
   if (gazedIndex === index) return;
@@ -68,65 +98,181 @@ function setupDango(hero) {
   gazedIndex = index;
  }
 
- function paintPose(angle, breath, jump, blink) {
-  const radians = angle * Math.PI / 180;
-  const x = Math.sin(radians);
-  const y = -Math.cos(radians);
-  const tilt = x * 4.5;
-  body.setAttribute('transform', `translate(${x * 12} ${breath * 2.5 - jump * 12}) rotate(${x * 1.6} 720 760) translate(720 760) scale(${1 + breath * .005 + jump * .01} ${1 + breath * .006 + jump * .015}) translate(-720 -760)`);
-  face.setAttribute('transform', `translate(${x * 42} ${y * 24 + breath * 2.5 - jump * 18}) rotate(${tilt} 720 520)`);
+ function paintPose(blink = 0, blush = 0) {
+  const eyeX = Math.sin(radians(eyeAngle.value));
+  const faceX = Math.sin(radians(faceAngle.value));
+  const scale = 1 + clamp(bodySquash.value, -.045, .055);
+  const hop = bodyHop.value < 0 ? 3 * Math.expm1(bodyHop.value / 3) : bodyHop.value;
+  const shear = clamp(bodyAngle.velocity * .2, -2.4, 2.4);
+  body.setAttribute('transform', `translate(720 ${845 - hop}) rotate(${bodyAngle.value}) skewX(${shear}) scale(${scale} ${1 / scale}) translate(-720 -845)`);
+  shadow.setAttribute('transform', `translate(720 856) scale(${scale - Math.max(0, hop) * .006} 1) translate(-720 -856)`);
+  face.setAttribute('transform', `translate(${faceX * 30} ${-faceLift.value * 13}) rotate(${faceTilt.value} 720 526)`);
+  face.style.setProperty('--cheek-scale', 1 + blush * .13);
+  face.style.setProperty('--cheek-opacity', .88 + blush * .12);
+  const eyeHeight = (1 + eyeAttention.value * .035) * (1 - blink * .94);
   for (const [index, [eye, glint]] of eyes.entries()) {
    const side = index === 0 ? 1 : -1;
-   eye.setAttribute('transform', `translate(${x * 10} ${y * 7}) scale(${1 + x * side * .11} ${1 - blink * .93})`);
-   glint.setAttribute('transform', `translate(${x * 7} ${y * 5})`);
+   eye.setAttribute('transform', `translate(${eyeX * 16} ${-eyeLift.value * 9}) scale(${1 + eyeX * side * .11} ${eyeHeight})`);
+   glint.setAttribute('transform', `translate(${eyeX * 10} ${-eyeLift.value * 6 - eyeAttention.value * 2})`);
+   glint.setAttribute('opacity', (1 - blink) ** 2);
+  }
+ }
+
+ function startHop(strength) {
+  hopAt = elapsed;
+  hopStrength = strength;
+  hopLaunched = false;
+ }
+
+ function startBlink(at, twice = false) {
+  blinkAt = at;
+  doubleBlink = twice;
+  nextBlink = at + random(2, 4.4);
+ }
+
+ function blinkClosure(age) {
+  const closeTime = .052;
+  const openTime = .104;
+  if (age < 0 || age >= closeTime + openTime) return 0;
+  if (age < closeTime) return 1 - (1 - age / closeTime) ** 2;
+  return (1 - (age - closeTime) / openTime) ** 2;
+ }
+
+ function idleGaze(step) {
+  idleTime += step;
+  if (wasAiming) {
+   idleAngle = clamp(eyeAngle.value, -70, 70);
+   nextGlance = idleTime + random(.24, .42);
+   lookBack = null;
+   microAngle = 0;
+  }
+  if (idleTime >= nextGlance) {
+   let dwell = random(.85, 1.9);
+   const choice = Math.random();
+   const inward = -Math.sign(idleAngle);
+   const eitherSide = Math.random() < .5 ? -1 : 1;
+   if (lookBack !== null) {
+    idleAngle = lookBack;
+    lookBack = null;
+   } else if (choice < .58) {
+    const direction = Math.abs(idleAngle) > 15 ? inward : eitherSide;
+    const sweep = random(50, Math.min(102, 70 - direction * idleAngle));
+    idleAngle += direction * sweep;
+    if (sweep > 65 && Math.random() < .7) startHop(.48);
+   } else {
+    const direction = Math.abs(idleAngle) > 45 ? inward : eitherSide;
+    if (choice < .82) {
+     lookBack = clamp(idleAngle + random(-2.5, 2.5), -70, 70);
+     dwell = .45;
+    }
+    idleAngle = clamp(idleAngle + direction * random(10, 25), -70, 70);
+   }
+   nextGlance = idleTime + dwell;
+  }
+  if (idleTime >= nextMicroGlance) {
+   microAngle = random(-2.5, 2.5);
+   nextMicroGlance = idleTime + random(.18, .41);
+  }
+  return {
+   angle: clamp(idleAngle + microAngle, -70, 70),
+   lift: .50 + .34 * Math.cos(radians(idleAngle)) + microAngle * .012,
+  };
+ }
+
+ function advancePose(gaze, attention, seconds) {
+  const hopAge = elapsed - hopAt;
+  const preparing = hopAge < .085;
+  if (!preparing && !hopLaunched) {
+   bodyHop.velocity = Math.min(bodyHop.velocity + 205 * hopStrength, 205);
+   hopLaunched = true;
+  }
+  const breath = .0045 * Math.sin(elapsed * 1.8) + .0018 * Math.sin(elapsed * 3.4 + .5);
+  const squash = preparing ? .15 * hopStrength : clamp(-bodyHop.velocity * .00042, -.044, .035);
+
+  // Substeps keep the same spring response on fast displays and after a dropped frame.
+  const steps = Math.max(1, Math.ceil(seconds * 120));
+  const dt = seconds / steps;
+  for (let i = 0; i < steps; i++) {
+   stepSpring(eyeAngle, gaze.angle, dt);
+   stepSpring(eyeLift, gaze.lift, dt);
+   stepSpring(eyeAttention, attention, dt);
+   stepSpring(faceAngle, eyeAngle.value, dt);
+   stepSpring(faceLift, eyeLift.value, dt);
+   stepSpring(faceTilt, clamp(eyeAngle.value / 72, -1, 1) * 10.5, dt);
+   stepSpring(bodyAngle, Math.sin(radians(faceAngle.value)) * 3.4, dt);
+   stepSpring(bodyHop, preparing ? -9 * hopStrength : 0, dt);
+   stepSpring(bodySquash, breath + squash, dt);
   }
  }
 
  function animate(now) {
-  const step = lastFrame ? Math.min((now - lastFrame) / 1000, .035) : 0;
+  const step = lastFrame === null ? 0 : Math.min((now - lastFrame) / 1000, .04);
   lastFrame = now;
   elapsed += step;
-  const aiming = aimedIndex();
-  if (aiming === null) {
-   patrolTime += step;
-   if (patrolTime >= 1.8) {
-    if (patrolIndex + direction < 0 || patrolIndex + direction >= sectors.length) direction *= -1;
-    patrolIndex += direction;
-    patrolTime = 0;
-   }
-  }
+  const pointer = now < pointerUntil ? pointerGaze : null;
+  const index = controlIndex() ?? (pointer ? null : indexOf(focusedControl));
+  const aimed = index === null ? pointer : sectorGazes[index];
+  const gaze = aimed ?? idleGaze(step);
+  wasAiming = aimed !== null;
+  advancePose(gaze, index === null ? 0 : 1, step);
+  const seen = angles.findIndex(angle => Math.abs(eyeAngle.value - angle) < 11);
+  highlight(seen === -1 ? null : seen);
 
-  const targetIndex = aiming ?? patrolIndex;
-  const targetAngle = angles[targetIndex];
-  velocity += ((targetAngle - currentAngle) * 94 - velocity * 17) * step;
-  currentAngle += velocity * step;
-  highlight(Math.abs(currentAngle - targetAngle) < 8 ? targetIndex : null);
-
-  const sinceJump = elapsed - jumpAt;
-  const jump = sinceJump < .43 ? Math.sin(sinceJump / .43 * Math.PI) : 0;
-  const blinkTime = elapsed - blinkAt;
-  const blink = blinkTime >= 0 && blinkTime < .18 ? Math.sin(blinkTime / .18 * Math.PI) ** 2 : 0;
-  if (blinkTime >= .18) blinkAt = elapsed + 3 + Math.random() * 2;
-  paintPose(currentAngle, Math.sin(elapsed * 2 * Math.PI / 4.2), jump, blink);
+  if (elapsed >= nextBlink) startBlink(elapsed, Math.random() < .28);
+  const blinkAge = elapsed - blinkAt;
+  const blink = Math.max(blinkClosure(blinkAge), doubleBlink ? blinkClosure(blinkAge - .16) : 0);
+  const cheerAge = elapsed - cheerAt;
+  const blush = cheerAge < .52 ? Math.sin(cheerAge / .52 * Math.PI) : 0;
+  paintPose(blink, blush);
   frame = requestAnimationFrame(animate);
+ }
+
+ function paintStillPose() {
+  const index = controlIndex() ?? indexOf(focusedControl);
+  const {angle, lift} = index === null ? {angle: 0, lift: 0} : sectorGazes[index];
+  for (const [state, value] of [
+   [eyeAngle, angle], [faceAngle, angle], [eyeLift, lift], [faceLift, lift],
+   [eyeAttention, Number(index !== null)], [faceTilt, angle / 72 * 10.5],
+   [bodyAngle, 0], [bodyHop, 0], [bodySquash, 0],
+  ]) {
+   state.value = value;
+   state.velocity = 0;
+  }
+  hopAt = cheerAt = blinkAt = -Infinity;
+  hopLaunched = true;
+  pointerGaze = null;
+  highlight(index);
+  paintPose();
  }
 
  function syncAnimation() {
   if (motion.matches || !inView || document.hidden) {
    if (frame) cancelAnimationFrame(frame);
    frame = 0;
-   lastFrame = 0;
-   if (motion.matches) {
-    const index = aimedIndex();
-    currentAngle = index === null ? 0 : angles[index];
-    velocity = 0;
-    highlight(index);
-    paintPose(currentAngle, 0, 0, 0);
-   }
+   lastFrame = null;
+   if (motion.matches) paintStillPose();
   } else if (!frame) {
    frame = requestAnimationFrame(animate);
   }
  }
+
+ hero.addEventListener('pointermove', event => {
+  if (event.pointerType === 'touch' || motion.matches) return;
+  const {left, top, width, height} = art.getBoundingClientRect();
+  if (!width || !height) return;
+  const x = (event.clientX - left) * 1440 / width - 720;
+  const up = 526 - (event.clientY - top) * 880 / height;
+  pointerGaze = {
+   angle: clamp(Math.atan2(x, Math.hypot(85, Math.max(0, up))) / radians(1), -75, 75),
+   lift: clamp(up / 270, -.65, 1),
+  };
+  pointerUntil = performance.now() + 1600;
+ });
+ hero.addEventListener('pointerleave', () => {
+  pointerGaze = null;
+  hoveredControl = null;
+  syncAnimation();
+ });
 
  function show(index, focusHeading = false) {
   const alreadyOpen = activeIndex !== null;
@@ -139,8 +285,9 @@ function setupDango(hero) {
   for (const [position, sector] of sectors.entries()) sector.classList.toggle('is-active', position === index);
   popover.hidden = false;
   hero.classList.add('is-open');
-  jumpAt = elapsed;
-  blinkAt = elapsed + .055;
+  startHop(1);
+  cheerAt = elapsed;
+  startBlink(elapsed + .05);
   syncAnimation();
 
   const heading = panel.querySelector('h2');
@@ -162,7 +309,6 @@ function setupDango(hero) {
   announcement.textContent = '';
   for (const control of controls) control.setAttribute('aria-expanded', 'false');
 
-  hoveredControl = null;
   focusedControl = null;
   if (restoreFocus && openingControl) {
    const control = openingControl.getClientRects().length ? openingControl : sectors[indexOf(openingControl)];
@@ -206,6 +352,7 @@ function setupDango(hero) {
   control.addEventListener('focus', () => {
    if (restoringFocus) return;
    focusedControl = control;
+   if (control.matches(':focus-visible')) pointerGaze = null;
    syncAnimation();
   });
   control.addEventListener('blur', () => {
@@ -245,7 +392,7 @@ function setupDango(hero) {
    inView = entry.isIntersecting;
    syncAnimation();
   });
-  observer.observe(hero.querySelector('.dango-art'));
+  observer.observe(art);
  }
  syncAnimation();
 }
