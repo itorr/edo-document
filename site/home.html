@@ -1,23 +1,338 @@
-<main id="main" class="edo-home">
-  <section class="intro" aria-labelledby="intro-title">
-    <div class="intro-copy">
-      <h1 id="intro-title">让形象，<br><em>自在动起来。</em></h1>
-      <p class="intro-description">连接你的表情和 Live2D 形象，<br>轻松准备每一次出镜。</p>
-      <div class="intro-actions"><a class="home-primary" href="/docs/quickstart/">快速开始</a><a class="home-secondary" href="/docs/">使用说明书</a></div>
-      <p class="intro-availability">Windows · 计划在 Steam 发布</p>
+<main id="main" class="edo-landing">
+  <section class="dango-hero" aria-labelledby="hero-title">
+    <svg class="dango-art" viewBox="0 0 1440 820" width="1440" height="820" aria-label="绘动产品亮点">
+      <defs>
+        <linearGradient id="dango-eye-shade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" class="dango-eye-light"/>
+          <stop offset="1" class="dango-eye-dark"/>
+        </linearGradient>
+        <symbol id="demo-dango" viewBox="0 0 180 150">
+          <path d="M9 117C9 74 40 33 88 30c47-3 82 31 84 75 2 29-29 37-78 37-50 0-85-4-85-25Z" fill="var(--hero-dome)" stroke="var(--hero-arc-stroke)" stroke-width="2"/>
+          <ellipse cx="66" cy="88" rx="10" ry="16" fill="var(--hero-eye)" transform="rotate(-9 66 88)"/>
+          <ellipse cx="105" cy="85" rx="10" ry="16" fill="var(--hero-eye)" transform="rotate(7 105 85)"/>
+          <ellipse cx="69" cy="80" rx="2.5" ry="3.5" fill="white"/>
+          <ellipse cx="107" cy="77" rx="2.5" ry="3.5" fill="white"/>
+          <ellipse cx="48" cy="103" rx="9" ry="5" fill="var(--hero-cheek)"/>
+          <ellipse cx="123" cy="100" rx="9" ry="5" fill="var(--hero-cheek)"/>
+        </symbol>
+        <clipPath id="dango-art-floor"><rect x="-4000" width="9440" height="820"/></clipPath>
+      </defs>
+      <g clip-path="url(#dango-art-floor)" aria-hidden="true">
+        <rect class="dango-floor" x="-4000" y="786" width="9440" height="244"/>
+        <g class="dango-body">
+          <path d="M90 820C230 820 307.75 753.06 333.63 656.47A400 400 0 0 1 1106.37 656.47C1132.25 753.06 1210 820 1350 820V900H90Z"/>
+        </g>
+      </g>
+      <g class="dango-face" aria-hidden="true">
+        <ellipse class="dango-cheek" cx="552" cy="552" rx="35" ry="17" transform="rotate(12 552 552)"/>
+        <ellipse class="dango-cheek" cx="888" cy="552" rx="35" ry="17" transform="rotate(-12 888 552)"/>
+        <g transform="translate(630 503) rotate(-10)">
+          <g class="dango-eye">
+            <ellipse rx="38" ry="58" fill="url(#dango-eye-shade)"/>
+            <ellipse class="dango-glint" cx="10" cy="-25" rx="8.5" ry="12.5" fill="var(--hero-dome)"/>
+          </g>
+        </g>
+        <g transform="translate(810 503) rotate(10)">
+          <g class="dango-eye">
+            <ellipse rx="38" ry="58" fill="url(#dango-eye-shade)"/>
+            <ellipse class="dango-glint" cx="10" cy="-25" rx="8.5" ry="12.5" fill="var(--hero-dome)"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 同心圆心 (720, 760)，内外半径 445 / 605，切角半径 20，扇区间隔 2.2°。 -->
+      <a class="arc-sector" href="/docs/settings/" data-index="0" data-angle="-63.4167" aria-label="原生高性能">
+        <g class="arc-tile" style="--lift-x: -8.05px; --lift-y: -4.03px">
+          <path d="M 141.31 583.53 A 605 605 0 0 1 231.84 402.62 A 20 20 0 0 1 260.33 398.71 L 354.75 472.92 A 20 20 0 0 1 358.63 500.31 A 445 445 0 0 0 295.51 626.44 A 20 20 0 0 1 271.26 639.76 L 155.26 608.68 A 20 20 0 0 1 141.31 583.53 Z"/>
+          <text transform="translate(246.03 522.83) rotate(-63.4167)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">01</tspan>
+            <tspan class="arc-label" x="0" y="8">原生高性能</tspan>
+            <tspan class="arc-caption" x="0" y="39">画质与负载</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/tracking/" data-index="1" data-angle="-38.0500" aria-label="双源面捕">
+        <g class="arc-tile" style="--lift-x: -5.55px; --lift-y: -7.09px">
+          <path d="M 272.71 352.63 A 605 605 0 0 1 432.01 227.94 A 20 20 0 0 1 459.43 236.62 L 512.95 344.12 A 20 20 0 0 1 504.72 370.54 A 445 445 0 0 0 393.66 457.47 A 20 20 0 0 1 366.04 459.11 L 274.54 381.33 A 20 20 0 0 1 272.71 352.63 Z"/>
+          <text transform="translate(393.34 342.64) rotate(-38.0500)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">02</tspan>
+            <tspan class="arc-label" x="0" y="8">双源面捕</tspan>
+            <tspan class="arc-caption" x="0" y="39">摄像头 / iPhone</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/models/" data-index="2" data-angle="-12.6833" aria-label="模型与表情">
+        <g class="arc-tile" style="--lift-x: -1.98px; --lift-y: -8.78px">
+          <path d="M 490.36 200.28 A 605 605 0 0 1 687.71 155.86 A 20 20 0 0 1 708.78 175.45 L 711.08 295.52 A 20 20 0 0 1 692.33 315.86 A 445 445 0 0 0 554.73 346.83 A 20 20 0 0 1 529.07 336.48 L 479.71 227.00 A 20 20 0 0 1 490.36 200.28 Z"/>
+          <text transform="translate(603.63 242.93) rotate(-12.6833)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">03</tspan>
+            <tspan class="arc-label" x="0" y="8">模型与表情</tspan>
+            <tspan class="arc-caption" x="0" y="39">快捷管理</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/binding/" data-index="3" data-angle="12.6833" aria-label="转换与绑定">
+        <g class="arc-tile" style="--lift-x: 1.98px; --lift-y: -8.78px">
+          <path d="M 752.29 155.86 A 605 605 0 0 1 949.64 200.28 A 20 20 0 0 1 960.29 227.00 L 910.93 336.48 A 20 20 0 0 1 885.27 346.83 A 445 445 0 0 0 747.67 315.86 A 20 20 0 0 1 728.92 295.52 L 731.22 175.45 A 20 20 0 0 1 752.29 155.86 Z"/>
+          <text transform="translate(836.37 242.93) rotate(12.6833)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">04</tspan>
+            <tspan class="arc-label" x="0" y="8">转换与绑定</tspan>
+            <tspan class="arc-caption" x="0" y="39">双层精调</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/output/" data-index="4" data-angle="38.0500" aria-label="直播与导出">
+        <g class="arc-tile" style="--lift-x: 5.55px; --lift-y: -7.09px">
+          <path d="M 1007.99 227.94 A 605 605 0 0 1 1167.29 352.63 A 20 20 0 0 1 1165.46 381.33 L 1073.96 459.11 A 20 20 0 0 1 1046.34 457.47 A 445 445 0 0 0 935.28 370.54 A 20 20 0 0 1 927.05 344.12 L 980.57 236.62 A 20 20 0 0 1 1007.99 227.94 Z"/>
+          <text transform="translate(1046.66 342.64) rotate(38.0500)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">05</tspan>
+            <tspan class="arc-label" x="0" y="8">直播与导出</tspan>
+            <tspan class="arc-caption" x="0" y="39">OBS / 录制</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/api/" data-index="5" data-angle="63.4167" aria-label="开放 API">
+        <g class="arc-tile" style="--lift-x: 8.05px; --lift-y: -4.03px">
+          <path d="M 1208.16 402.62 A 605 605 0 0 1 1298.69 583.53 A 20 20 0 0 1 1284.74 608.68 L 1168.74 639.76 A 20 20 0 0 1 1144.49 626.44 A 445 445 0 0 0 1081.37 500.31 A 20 20 0 0 1 1085.25 472.92 L 1179.67 398.71 A 20 20 0 0 1 1208.16 402.62 Z"/>
+          <text transform="translate(1193.97 522.83) rotate(63.4167)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-number" x="0" y="-26">06</tspan>
+            <tspan class="arc-label" x="0" y="8">开放 API</tspan>
+            <tspan class="arc-caption" x="0" y="39">互动扩展</tspan>
+          </text>
+        </g>
+      </a>
+    </svg>
+
+    <div class="dango-content">
+      <nav class="feature-shortcuts" aria-label="产品特点">
+        <a href="/docs/settings/" data-index="0">原生高性能</a>
+        <a href="/docs/tracking/" data-index="1">双源面捕</a>
+        <a href="/docs/models/" data-index="2">模型与表情</a>
+        <a href="/docs/binding/" data-index="3">转换与绑定</a>
+        <a href="/docs/output/" data-index="4">直播与导出</a>
+        <a href="/docs/api/" data-index="5">开放 API</a>
+      </nav>
+      <div class="dango-action-panel">
+        <div class="dango-copy">
+          <h1 id="hero-title">让形象，<em>自在动起来。</em></h1>
+          <p>点选上方 150° 扇环，互动探索绘动核心亮点</p>
+          <div class="landing-actions">
+            <a class="home-primary" href="/buy/">购买绘动 <span aria-hidden="true">→</span></a>
+            <a class="home-secondary" href="/docs/">使用说明书</a>
+          </div>
+          <a class="landing-link" href="#showcase">浏览实机演示 ↓</a>
+          <p class="dango-availability">Windows · 计划在 Steam 发布</p>
+        </div>
+        <section id="feature-popover" class="feature-popover" aria-label="产品特点详情" hidden>
+          <p class="sr-only" aria-live="polite"></p>
+          <button class="feature-close" type="button" aria-label="关闭产品特点详情">×</button>
+          <article data-feature="0" hidden>
+            <p class="feature-category">01 / 画质与负载</p>
+            <h2 tabindex="-1">原生高性能</h2>
+            <p>面向 Windows 的原生渲染，可分别调整画质、渲染帧率和面捕工作帧率。</p>
+            <ul>
+              <li>渲染帧率（30 / 60 FPS）与面捕工作帧率（15 / 30 / 60 FPS）独立调节。</li>
+              <li>纹理分辨率可选 25% / 50% / 100%，也可调整物理帧率与物理强度。</li>
+              <li>部分版本提供模型纹理优化缓存。预览窗口可选 25% / 50% / 100%。</li>
+            </ul>
+            <a class="landing-link" href="/docs/settings/">查看设置与性能 →</a>
+          </article>
+          <article data-feature="1" hidden>
+            <p class="feature-category">02 / 摄像头与 iPhone</p>
+            <h2 tabindex="-1">双源面捕</h2>
+            <p>可选择普通摄像头，或通过局域网连接带 TrueDepth 的 iPhone，让 Live2D 形象跟随你的神态。</p>
+            <ul>
+              <li>摄像头可选 15 / 30 / 60 FPS，支持自然正脸矫正和低延迟参数平滑。</li>
+              <li>绘动面捕可在同一局域网自动发现电脑，并支持水平校准。</li>
+              <li>可选择电脑或 iPhone 麦克风辅助嘴型，调节噪声门与张口比例。</li>
+            </ul>
+            <a class="landing-link" href="/docs/tracking/">查看连接面捕 →</a>
+          </article>
+          <article data-feature="2" hidden>
+            <p class="feature-category">03 / 快捷管理</p>
+            <h2 tabindex="-1">模型与表情</h2>
+            <p>在模型页整理 Live2D 模型、表情、动作快捷键和图层，回到控制台切换表情与动作。</p>
+            <ul>
+              <li>导入或重新扫描模型库。右键可重命名、重新生成封面或打开模型目录。</li>
+              <li>编辑表情时，勾选需要覆盖的模型参数并设置目标值。</li>
+              <li>可编辑动作快捷键与图层设置，模型使用绘动自有的 <code>.uvtb</code> 档案。</li>
+            </ul>
+            <a class="landing-link" href="/docs/models/">查看模型与表情 →</a>
+          </article>
+          <article data-feature="3" hidden>
+            <p class="feature-category">04 / 双层精调</p>
+            <h2 tabindex="-1">转换与绑定</h2>
+            <p>先把面捕输入转换成通用参数，再用模型绑定调整当前形象的动作与表情。</p>
+            <ul>
+              <li>按来源保存 ARKit 系数转换，调整输入和输出范围、曲线中点并实时预览。</li>
+              <li>参数绑定随模型档案保存，可选曲线预设或在独立弹窗自定义曲线。</li>
+              <li>同一来源在多个模型上都异常时先查转换，单个模型的动作幅度可从绑定查起。</li>
+            </ul>
+            <a class="landing-link" href="/docs/binding/">查看转换与绑定 →</a>
+          </article>
+          <article data-feature="4" hidden>
+            <p class="feature-category">05 / OBS 与录制</p>
+            <h2 tabindex="-1">直播与导出</h2>
+            <p>通过 Spout2 把透明画面送入直播软件，也可在绘动中录制视频和导出图片。</p>
+            <ul>
+              <li>OBS 安装 Spout2 插件并启用 WebSocket 后，可在绘动中点击「添加到 OBS」。</li>
+              <li>内置绿幕视频与透明视频录制，可在录制前确认保存位置。</li>
+              <li>支持当前画面截图 PNG、全分辨率 PNG 和分层 TIFF 导出。</li>
+            </ul>
+            <a class="landing-link" href="/docs/output/">查看直播输出与截图 →</a>
+          </article>
+          <article data-feature="5" hidden>
+            <p class="feature-category">06 / 互动扩展</p>
+            <h2 tabindex="-1">开放 API</h2>
+            <p>API v2 提供本机共享内存与原生 WebSocket，可接入直播互动插件。</p>
+            <ul>
+              <li>从 Windows 只读共享内存 <code>Local\UtaeLive2D.State.v2</code> 逐帧读取最终参数。</li>
+              <li>原生 WebSocket 默认端口为 <code>48991</code>，支持状态订阅、模型移动与参数注入。</li>
+              <li>通过 <code>effect.trigger</code> 触发礼物砸头效果。</li>
+            </ul>
+            <a class="landing-link" href="/docs/api/">查看 API 接入 →</a>
+          </article>
+          <div class="feature-pagination" role="group" aria-label="切换产品特点">
+            <button type="button" data-step="-1">← 上一项</button>
+            <button type="button" data-step="1">下一项 →</button>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="intro-art"><img src="/assets/logo.png" width="1280" height="1280" alt="绘动的粉色形象图标"></div>
   </section>
 
-  <section class="features" aria-labelledby="features-title">
-    <div class="features-heading"><p>为你的出镜准备好</p><h2 id="features-title">从形象，到画面。</h2></div>
-    <div class="feature-list">
-      <a href="/docs/models/"><span class="feature-number">01</span><h3>管理模型</h3><p>整理 Live2D 模型、表情和动作，让切换更顺手。</p><span class="feature-link">了解模型管理</span></a>
-      <a href="/docs/tracking/"><span class="feature-number">02</span><h3>连接面捕</h3><p>使用摄像头或兼容的 iPhone 来源，让形象跟随你的表情。</p><span class="feature-link">了解面捕连接</span></a>
-      <a href="/docs/output/"><span class="feature-number">03</span><h3>直播与记录</h3><p>通过 Spout2 接入直播软件，也可以截图或录制视频。</p><span class="feature-link">了解输出方式</span></a>
+  <section id="showcase" class="landing-showcase" aria-labelledby="showcase-title">
+    <h2 id="showcase-title">实机演示精选</h2>
+    <p class="showcase-lead">从实时面捕、曲线精调到直播输出与性能控制，直观了解绘动的核心能力。</p>
+    <div class="showcase-grid">
+      <article class="showcase-card showcase-wide">
+        <figure class="demo-frame" data-screenshot-slot="tracking">
+          <div class="demo-window demo-console" aria-hidden="true">
+            <div class="demo-window-bar"><b>绘动 edo</b><span>控制台</span><i></i></div>
+            <div class="demo-console-body">
+              <div class="demo-preview">
+                <span>Live2D 预览</span>
+                <svg viewBox="0 0 180 150"><use href="#demo-dango"/></svg>
+              </div>
+              <div class="demo-console-controls">
+                <div class="demo-panel">
+                  <b>面捕来源</b>
+                  <div class="demo-options"><span>摄像头</span><span>TrueDepth iPhone</span></div>
+                  <div class="demo-row"><span>工作帧率</span><b>15 / 30 / 60 FPS</b></div>
+                  <span class="demo-control">面捕矫正</span>
+                </div>
+                <div class="demo-panel demo-options"><span>表情切换</span><span>播放动作</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>实机截图待替换 · 16:9</figcaption>
+        </figure>
+        <div class="showcase-copy">
+          <p class="showcase-tag">实时面捕 · 60 FPS 档</p>
+          <h3><a href="/docs/tracking/">主控台与双源实时面捕 <span aria-hidden="true">↗</span></a></h3>
+          <p>选择摄像头或 TrueDepth iPhone，做一次面捕矫正。在控制台随时切换表情与动作。</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <figure class="demo-frame" data-screenshot-slot="settings">
+          <div class="demo-window demo-settings" aria-hidden="true">
+            <div class="demo-window-bar"><b>画质和运行</b><i></i></div>
+            <div class="demo-row"><span>面捕工作帧率</span><div class="demo-options"><span>15</span><span>30</span><span>60 FPS</span></div></div>
+            <div class="demo-row"><span>渲染帧率</span><div class="demo-options"><span>30</span><span>60 FPS</span></div></div>
+            <div class="demo-row"><span>纹理分辨率</span><div class="demo-options"><span>25%</span><span>50%</span><span>100%</span></div></div>
+            <div class="demo-row"><span>物理帧率</span><span class="demo-slider"></span></div>
+          </div>
+          <figcaption>实机截图待替换 · 16:9</figcaption>
+        </figure>
+        <div class="showcase-copy">
+          <p class="showcase-tag">性能调优</p>
+          <h3><a href="/docs/settings/">独立帧率与画质性能控制 <span aria-hidden="true">↗</span></a></h3>
+          <p>分别设置面捕和渲染帧率，再按模型与输出需要调节纹理分辨率和物理帧率。</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <figure class="demo-frame" data-screenshot-slot="binding">
+          <div class="demo-curve-pair" aria-hidden="true">
+            <div class="demo-panel">
+              <b>面捕 → 转换</b>
+              <svg class="demo-curve" viewBox="0 0 144 90">
+                <path class="demo-axis" d="M12 8v70h120M12 55h120M12 32h120M52 8v70M92 8v70"/>
+                <path class="demo-curve-line" d="M12 78C46 78 46 43 72 43S99 8 132 8"/>
+                <circle cx="72" cy="43" r="4"/>
+              </svg>
+              <span>ARKit 系数 → 通用参数</span>
+            </div>
+            <div class="demo-panel">
+              <b>模型 → 绑定</b>
+              <svg class="demo-curve" viewBox="0 0 144 90">
+                <path class="demo-axis" d="M12 8v70h120M12 55h120M12 32h120M52 8v70M92 8v70"/>
+                <path class="demo-curve-line" d="M12 78Q48 17 82 13T132 8"/>
+                <circle cx="82" cy="13" r="4"/>
+              </svg>
+              <span>通用参数 → Live2D 参数</span>
+            </div>
+          </div>
+          <figcaption>实机截图待替换 · 16:9</figcaption>
+        </figure>
+        <div class="showcase-copy">
+          <p class="showcase-tag">精细调校</p>
+          <h3><a href="/docs/binding/">转换与绑定双层曲线精调 <span aria-hidden="true">↗</span></a></h3>
+          <p>按面捕来源调整 ARKit 转换，再为当前模型设置参数范围与输出曲线。</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <figure class="demo-frame" data-screenshot-slot="output">
+          <div class="demo-window demo-output" aria-hidden="true">
+            <div class="demo-window-bar"><b>直播输出</b><i></i></div>
+            <div class="demo-flow"><span>透明画面</span><span>→</span><span>Spout2</span><span>→</span><span>添加到 OBS</span></div>
+            <div class="demo-row"><b>视频</b><span>绿幕 / 透明</span></div>
+            <div class="demo-row"><b>图片</b><span>全分辨率 PNG / 分层 TIFF</span></div>
+          </div>
+          <figcaption>实机截图待替换 · 16:9</figcaption>
+        </figure>
+        <div class="showcase-copy">
+          <p class="showcase-tag">直播输出</p>
+          <h3><a href="/docs/output/">Spout2 直出 OBS 与多格式导出 <span aria-hidden="true">↗</span></a></h3>
+          <p>将透明通道送入支持 Spout2 的 OBS，或保存绿幕、透明视频及 PNG、分层 TIFF 素材。</p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <figure class="demo-frame" data-screenshot-slot="api">
+          <div class="demo-window demo-api" aria-hidden="true">
+            <div class="demo-window-bar"><b>本机插件接入</b><span>API v2</span><i></i></div>
+            <div class="demo-api-route"><span>共享内存 · 读取最终参数</span><code>Local\UtaeLive2D.State.v2</code></div>
+            <div class="demo-api-route"><span>WebSocket · 触发效果与注入参数</span><code>ws://127.0.0.1:48991/ws</code></div>
+            <div class="demo-options"><code>effect.trigger</code><code>parameter.inject</code></div>
+          </div>
+          <figcaption>实机截图待替换 · 16:9</figcaption>
+        </figure>
+        <div class="showcase-copy">
+          <p class="showcase-tag">API v2</p>
+          <h3><a href="/docs/api/">共享内存与 WebSocket 互动扩展 <span aria-hidden="true">↗</span></a></h3>
+          <p>用共享内存逐帧读取最终参数，或者通过本机 WebSocket 触发礼物砸头、注入面捕参数。</p>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section class="start" aria-labelledby="start-title"><div><h2 id="start-title">准备好开始了吗？</h2><p>从加载模型开始，一步步准备你的形象。</p></div><a class="home-primary" href="/docs/quickstart/">查看快速开始</a></section>
-  <div class="home-themes"><span>网站配色</span><fieldset aria-label="网站配色"><legend class="sr-only">网站配色</legend><label data-color="pink"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
+  <section id="purchase" class="landing-purchase" aria-labelledby="purchase-title">
+    <div>
+      <p class="eyebrow">获取绘动 edo</p>
+      <h2 id="purchase-title">准备好让你的形象动起来了吗？</h2>
+      <p class="purchase-description">绘动 edo 是 Windows 桌面端 Live2D 动捕工具，计划在 Steam 发布。官网购买状态与后续开放信息见购买页。</p>
+      <ul class="purchase-capabilities" aria-label="支持的平台与功能">
+        <li>Windows</li><li>Live2D 模型</li><li>摄像头 / iPhone</li><li>Spout2 / OBS</li>
+      </ul>
+    </div>
+    <div class="purchase-actions">
+      <a class="home-primary" href="/buy/">前往购买页 <span aria-hidden="true">→</span></a>
+      <a class="home-secondary" href="/docs/">查看使用说明书</a>
+      <a class="landing-link" href="/docs/quickstart/">新手 4 步快速上手 →</a>
+    </div>
+  </section>
+  <div class="home-themes"><span aria-hidden="true">网站配色</span><fieldset><legend class="sr-only">网站配色</legend><label data-color="pink" title="樱花粉"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple" title="浅紫"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue" title="晴空蓝"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green" title="薄荷绿"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
 </main>
