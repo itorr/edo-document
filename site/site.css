@@ -104,6 +104,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
 }
 .dango-dome-stop { stop-color: var(--hero-dome); }
 .dango-paper-stop { stop-color: var(--paper); }
+.dango-crease-stop { stop-color: var(--hero-eye); }
+.dango-hero.is-pokeable .dango-shape { pointer-events: visiblePainted; cursor: pointer; }
 .dango-cheek { fill: var(--hero-cheek); }
 .dango-face .dango-cheek {
   transform-box: fill-box;
@@ -164,7 +166,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
 .dango-hero.is-open .dango-copy,
 .dango-action-panel:has(.feature-popover:not([hidden])) .dango-copy { visibility: hidden; }
 .dango-copy { text-align: center; }
-.dango-copy a, .feature-popover, .feature-shortcuts a { pointer-events: auto; }
+.dango-copy h1, .dango-copy a, .dango-availability,
+.feature-popover, .feature-shortcuts a { pointer-events: auto; }
 .dango-copy h1 {
   font-size: clamp(24px, 2.9vw, 40px);
   line-height: 1.2;

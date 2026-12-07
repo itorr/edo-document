@@ -4,7 +4,7 @@
       <defs>
         <linearGradient id="dango-body-shade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#fffafc"/>
-          <stop offset=".58" class="dango-dome-stop"/>
+          <stop offset=".56" class="dango-dome-stop"/>
           <stop offset=".9" class="dango-paper-stop"/>
           <stop offset="1" class="dango-paper-stop"/>
         </linearGradient>
@@ -12,6 +12,10 @@
           <stop offset="0" class="dango-eye-light"/>
           <stop offset="1" class="dango-eye-dark"/>
         </linearGradient>
+        <radialGradient id="dango-crease-shade">
+          <stop offset="0" class="dango-crease-stop"/>
+          <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+        </radialGradient>
         <clipPath id="dango-stage-clip"><rect x="-2000" y="-400" width="5440" height="1280"/></clipPath>
         <symbol id="demo-dango" viewBox="0 0 180 150">
           <g transform="translate(-61.2 -55.96) scale(.21)">
@@ -24,7 +28,6 @@
             </g>
           </g>
         </symbol>
-        <path id="dango-outline" fill="url(#dango-body-shade)" d="M720 410C920 410 1098 536 1098 682C1098 766 1056 838 996 880C974 896 962 924 962 956H478C478 924 466 896 444 880C384 838 342 766 342 682C342 536 520 410 720 410Z"/>
         <g id="dango-eye-art">
           <ellipse id="dango-eye-base" rx="41" ry="65" fill="url(#dango-eye-shade)"/>
           <g id="dango-eye-reflection">
@@ -33,23 +36,24 @@
           </g>
         </g>
       </defs>
-      <g clip-path="url(#dango-stage-clip)" aria-hidden="true">
-        <g class="dango-body">
-          <use href="#dango-outline"/>
-          <g class="dango-face">
-            <ellipse class="dango-cheek" cx="524" cy="630" rx="31" ry="19" transform="rotate(-4 524 630)"/>
-            <ellipse class="dango-cheek" cx="916" cy="630" rx="31" ry="19" transform="rotate(4 916 630)"/>
-            <g transform="translate(618 560)">
-              <g class="dango-eye">
-                <use href="#dango-eye-base"/>
-                <use class="dango-glint" href="#dango-eye-reflection"/>
-              </g>
+      <g aria-hidden="true">
+        <path class="dango-shape" clip-path="url(#dango-stage-clip)" fill="url(#dango-body-shade)"
+          d="M 720 418 C 914 418 1098 556 1098 724 C 1098 801.28 1056 823.36 1056 862 C 1056 873.7 1062.72 880 1070 880 L 1094 880 L 1094 904 L 346 904 L 346 880 L 370 880 C 377.28 880 384 873.7 384 862 C 384 823.36 342 801.28 342 724 C 342 556 526 418 720 418 Z"/>
+        <ellipse class="dango-contact-left" cx="404" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
+        <ellipse class="dango-contact-right" cx="1036" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
+        <g class="dango-face">
+          <ellipse class="dango-cheek" cx="524" cy="630" rx="31" ry="19" transform="rotate(-4 524 630)"/>
+          <ellipse class="dango-cheek" cx="916" cy="630" rx="31" ry="19" transform="rotate(4 916 630)"/>
+          <g transform="translate(618 560)">
+            <g class="dango-eye">
+              <use href="#dango-eye-base"/>
+              <use class="dango-glint" href="#dango-eye-reflection"/>
             </g>
-            <g transform="translate(822 560)">
-              <g class="dango-eye">
-                <use href="#dango-eye-base"/>
-                <use class="dango-glint" href="#dango-eye-reflection"/>
-              </g>
+          </g>
+          <g transform="translate(822 560)">
+            <g class="dango-eye">
+              <use href="#dango-eye-base"/>
+              <use class="dango-glint" href="#dango-eye-reflection"/>
             </g>
           </g>
         </g>

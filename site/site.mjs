@@ -25,12 +25,65 @@ if(search){
  });
 }
 
+const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+const groundY = 880;
+const hopPreparation = .15;
 const hero = document.querySelector('.dango-hero');
 if (hero) setupDango(hero);
 
+function buildDangoPath({crownX, crownY, weight, squash, jiggle}) {
+ const apexX = 720 + crownX * 1.05;
+ const apexY = 418 + crownY * 1.15;
+ const topSpread = 194 + squash * 46;
+ const apexSlope = weight * 6.5 / topSpread;
+
+ function buildSide(direction) {
+  const load = weight * direction;
+  const extraLoad = Math.max(0, load);
+  const relief = Math.min(0, load);
+  const wobble = jiggle * direction;
+  const bulge = squash * 48 + extraLoad * 26 + relief * 12 + wobble * 12;
+  const drop = squash * 52 + load * 24;
+  const cheekX = 720 + crownX * .4 + direction * (378 + bulge);
+  const cheekY = clamp(724 + drop, 672, 782);
+  const waistX = 720 + crownX * .14 + direction * (336 + squash * 62 + extraLoad * 32 + relief * 16 - wobble * 5);
+  const waistY = clamp(862 + squash * 10 + load * 5, 844, 873);
+  const fillet = clamp(14 + squash * 28 + extraLoad * 14 + relief * 6, 8, 38);
+  const footX = waistX + direction * fillet;
+  const cheekToWaist = waistY - cheekY;
+  const topOffset = direction * topSpread + weight * 14;
+  return {
+   cheekX, cheekY, waistX, waistY, fillet, footX, load,
+   topX: apexX + topOffset,
+   topY: apexY + topOffset * apexSlope,
+   shoulderY: 556 + crownY * .48 + drop * .62,
+   cheekHandleY: cheekY + cheekToWaist * .56,
+   waistHandleY: waistY - cheekToWaist * .28,
+   filletHandleY: waistY + (groundY - waistY) * .65,
+   footHandleX: footX - direction * fillet * .52,
+  };
+ }
+
+ const r = buildSide(1);
+ const l = buildSide(-1);
+ // The handles share a tangent at each join. The feet meet the floor horizontally.
+ const d = `M ${apexX} ${apexY}
+  C ${r.topX} ${r.topY} ${r.cheekX} ${r.shoulderY} ${r.cheekX} ${r.cheekY}
+  C ${r.cheekX} ${r.cheekHandleY} ${r.waistX} ${r.waistHandleY} ${r.waistX} ${r.waistY}
+  C ${r.waistX} ${r.filletHandleY} ${r.footHandleX} ${groundY} ${r.footX} ${groundY}
+  L ${r.footX + 24} ${groundY} L ${r.footX + 24} ${groundY + 24}
+  L ${l.footX - 24} ${groundY + 24} L ${l.footX - 24} ${groundY} L ${l.footX} ${groundY}
+  C ${l.footHandleX} ${groundY} ${l.waistX} ${l.filletHandleY} ${l.waistX} ${l.waistY}
+  C ${l.waistX} ${l.waistHandleY} ${l.cheekX} ${l.cheekHandleY} ${l.cheekX} ${l.cheekY}
+  C ${l.cheekX} ${l.shoulderY} ${l.topX} ${l.topY} ${apexX} ${apexY} Z`;
+ return {d, l, r};
+}
+
 function setupDango(hero) {
  const art = hero.querySelector('.dango-art');
- const body = hero.querySelector('.dango-body');
+ const body = hero.querySelector('.dango-shape');
+ const leftContact = hero.querySelector('.dango-contact-left');
+ const rightContact = hero.querySelector('.dango-contact-right');
  const face = hero.querySelector('.dango-face');
  const eyes = [...face.querySelectorAll('.dango-eye')].map(eye => [eye, eye.querySelector('.dango-glint')]);
  const sectors = [...hero.querySelectorAll('.arc-sector')];
@@ -42,7 +95,6 @@ function setupDango(hero) {
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const radians = degrees => degrees * Math.PI / 180;
  const random = (min, max) => min + Math.random() * (max - min);
- const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
  const spring = (stiffness, damping) => ({value: 0, velocity: 0, stiffness, damping});
  const eyeAngle = spring(215, 18);
  const eyeLift = spring(215, 18);
@@ -50,9 +102,11 @@ function setupDango(hero) {
  const faceAngle = spring(90, 10.2);
  const faceLift = spring(90, 10.2);
  const faceTilt = spring(90, 10.2);
- const bodyAngle = spring(56, 7.8);
- const bodySquash = spring(56, 7.8);
- const bodyHop = spring(56, 7.8);
+ const crownXSpring = spring(52, 6.4);
+ const crownYSpring = spring(88, 7.4);
+ const weightSpring = spring(68, 8.2);
+ const squashSpring = spring(110, 7.2);
+ const jiggleSpring = spring(115, 6.2);
  const sectorGazes = angles.map(angle => ({angle, lift: .42 + .55 * Math.cos(radians(angle))}));
 
  let activeIndex = null;
@@ -77,17 +131,18 @@ function setupDango(hero) {
  let blinkAt = -Infinity;
  let nextBlink = random(2, 4.4);
  let doubleBlink = false;
- let hopAt = -Infinity;
- let hopStrength = 0;
- let hopLaunched = true;
+ let hop = null;
+ let press = null;
  let cheerAt = -Infinity;
  let frame = 0;
  let lastFrame = null;
  let inView = true;
 
  function stepSpring(state, target, step) {
-  state.velocity += ((target - state.value) * state.stiffness - state.velocity * state.damping) * step;
+  const acceleration = (target - state.value) * state.stiffness - state.velocity * state.damping;
+  state.velocity += acceleration * step;
   state.value += state.velocity * step;
+  return acceleration;
  }
 
  function highlight(index) {
@@ -100,11 +155,16 @@ function setupDango(hero) {
  function paintPose(blink = 0, blush = 0) {
   const eyeX = Math.sin(radians(eyeAngle.value));
   const faceX = Math.sin(radians(faceAngle.value));
-  const scale = 1 + clamp(bodySquash.value, -.045, .055);
-  const hop = bodyHop.value < 0 ? 3 * Math.expm1(bodyHop.value / 3) : bodyHop.value;
-  const shear = clamp(bodyAngle.velocity * .2, -2.4, 2.4);
-  body.setAttribute('transform', `translate(720 ${880 - hop}) rotate(${bodyAngle.value}) skewX(${shear}) scale(${scale} ${1 / scale}) translate(-720 -880)`);
-  face.setAttribute('transform', `translate(${faceX * 30} ${-faceLift.value * 13}) rotate(${faceTilt.value} 720 560)`);
+  const crownX = clamp(crownXSpring.value, -38, 38);
+  const crownY = clamp(crownYSpring.value, -36, 42);
+  const weight = clamp(weightSpring.value, -1, 1);
+  const squash = clamp(squashSpring.value, -.24, .36);
+  const jiggle = clamp(jiggleSpring.value, -1, 1);
+  const {d, l, r} = buildDangoPath({crownX, crownY, weight, squash, jiggle});
+  body.setAttribute('d', d);
+  paintContact(leftContact, l, 1, squash);
+  paintContact(rightContact, r, -1, squash);
+  face.setAttribute('transform', `translate(${faceX * 30 + crownX * .72} ${-faceLift.value * 13 + crownY * .68}) rotate(${faceTilt.value} 720 560)`);
   face.style.setProperty('--cheek-scale', 1 + blush * .13);
   face.style.setProperty('--cheek-opacity', .88 + blush * .12);
   const eyeHeight = (1 + eyeAttention.value * .045) * (1 - blink * .94);
@@ -117,10 +177,17 @@ function setupDango(hero) {
   }
  }
 
- function startHop(strength) {
-  hopAt = elapsed;
-  hopStrength = strength;
-  hopLaunched = false;
+ function paintContact(ellipse, side, inward, squash) {
+  const spread = side.fillet - 14;
+  ellipse.setAttribute('cx', side.waistX + inward * clamp(20 + spread * .2, 14, 28));
+  ellipse.setAttribute('rx', clamp(52 + spread * .75 + squash * 18, 38, 76));
+  ellipse.setAttribute('ry', clamp(7 + squash * 2.5 + side.load * .9, 5.2, 9));
+  ellipse.setAttribute('opacity', clamp(.13 + squash * .18 + side.load * .085, .05, .26));
+ }
+
+ function startHop(strength, delay = hopPreparation) {
+  if (press || motion.matches) return;
+  hop = {launchAt: elapsed + delay, strength, launched: false};
  }
 
  function startBlink(at, twice = false) {
@@ -179,28 +246,51 @@ function setupDango(hero) {
  }
 
  function advancePose(gaze, attention, seconds) {
-  const hopAge = elapsed - hopAt;
-  const preparing = hopAge < .085;
-  if (!preparing && !hopLaunched) {
-   bodyHop.velocity = Math.min(bodyHop.velocity + 205 * hopStrength, 205);
-   hopLaunched = true;
-  }
-  const breath = .0045 * Math.sin(elapsed * 1.8) + .0018 * Math.sin(elapsed * 3.4 + .5);
-  const squash = preparing ? .15 * hopStrength : clamp(-bodyHop.velocity * .00042, -.044, .035);
-
   // Substeps keep the same spring response on fast displays and after a dropped frame.
   const steps = Math.max(1, Math.ceil(seconds * 120));
   const dt = seconds / steps;
   for (let i = 0; i < steps; i++) {
+   const time = elapsed - seconds + (i + 1) * dt;
+   if (hop && !hop.launched && time >= hop.launchAt) {
+    crownYSpring.velocity = clamp(crownYSpring.velocity * .35 - (145 + 430 * hop.strength), -550, 0);
+    squashSpring.velocity = clamp(squashSpring.velocity * .4 - 2.7 * hop.strength, -4, 0);
+    hop.launched = true;
+   }
+
    stepSpring(eyeAngle, gaze.angle, dt);
    stepSpring(eyeLift, gaze.lift, dt);
    stepSpring(eyeAttention, attention, dt);
    stepSpring(faceAngle, eyeAngle.value, dt);
    stepSpring(faceLift, eyeLift.value, dt);
    stepSpring(faceTilt, clamp(eyeAngle.value / 72, -1, 1) * 10.5, dt);
-   stepSpring(bodyAngle, Math.sin(radians(faceAngle.value)) * 3.4, dt);
-   stepSpring(bodyHop, preparing ? -9 * hopStrength : 0, dt);
-   stepSpring(bodySquash, breath + squash, dt);
+
+   const pressBias = press?.bias ?? 0;
+   const crownAcceleration = stepSpring(crownXSpring, Math.sin(radians(gaze.angle)) * 30 + pressBias * 9, dt);
+   const sweep = clamp(Math.abs(crownXSpring.velocity) / 140, 0, 1);
+   const weight = crownXSpring.value / 46 + crownXSpring.velocity / 355 + crownAcceleration / 3800 + pressBias * .32;
+   stepSpring(weightSpring, clamp(weight, -1, 1), dt);
+   stepSpring(jiggleSpring, clamp(-crownAcceleration / 1350 + crownXSpring.velocity / 360, -1, 1), dt);
+
+   const breath = 2.8 * Math.sin(time * 1.8) + 1.1 * Math.sin(time * 3.4 + .5);
+   const compression = press ? 1 : hop && !hop.launched ? hop.strength : 0;
+   const previousY = crownYSpring.value;
+   stepSpring(crownYSpring, 41 * compression + breath + sweep * 7, dt);
+   const verticalMomentum = clamp(crownYSpring.velocity * .00072, -.18, .105);
+   const squash = .19 * compression + crownYSpring.value * .0062 + verticalMomentum + sweep * .036;
+   stepSpring(squashSpring, clamp(squash, -.24, .36), dt);
+
+   if (hop?.launched && previousY < 0 && crownYSpring.value >= 0) {
+    if (crownYSpring.velocity > 45) {
+     // The crown crosses its resting plane as the load returns to the feet.
+     const impact = clamp((crownYSpring.velocity - 45) / 125, 0, 1);
+     crownYSpring.velocity += 12 + impact * 30;
+     squashSpring.velocity += 1.1 + impact * 2.5;
+     jiggleSpring.velocity += weightSpring.value * (1 + impact * 2);
+    }
+    hop = null;
+   } else if (hop?.launched && time > hop.launchAt + .9) {
+    hop = null;
+   }
   }
  }
 
@@ -221,7 +311,7 @@ function setupDango(hero) {
   const blinkAge = elapsed - blinkAt;
   const blink = Math.max(blinkClosure(blinkAge), doubleBlink ? blinkClosure(blinkAge - .16) : 0);
   const cheerAge = elapsed - cheerAt;
-  const blush = cheerAge < .52 ? Math.sin(cheerAge / .52 * Math.PI) : 0;
+  const blush = Math.max(press ? .75 : 0, cheerAge < .52 ? Math.sin(cheerAge / .52 * Math.PI) : 0);
   paintPose(blink, blush);
   frame = requestAnimationFrame(animate);
  }
@@ -232,23 +322,25 @@ function setupDango(hero) {
   for (const [state, value] of [
    [eyeAngle, angle], [faceAngle, angle], [eyeLift, lift], [faceLift, lift],
    [eyeAttention, Number(index !== null)], [faceTilt, angle / 72 * 10.5],
-   [bodyAngle, 0], [bodyHop, 0], [bodySquash, 0],
+   [crownXSpring, 0], [crownYSpring, 0], [weightSpring, 0], [squashSpring, 0], [jiggleSpring, 0],
   ]) {
    state.value = value;
    state.velocity = 0;
   }
-  hopAt = cheerAt = blinkAt = -Infinity;
-  hopLaunched = true;
+  cheerAt = blinkAt = -Infinity;
+  hop = press = null;
   pointerGaze = null;
   highlight(index);
   paintPose();
  }
 
  function syncAnimation() {
+  hero.classList.toggle('is-pokeable', !motion.matches);
   if (motion.matches || !inView || document.hidden) {
    if (frame) cancelAnimationFrame(frame);
    frame = 0;
    lastFrame = null;
+   press = null;
    if (motion.matches) paintStillPose();
   } else if (!frame) {
    frame = requestAnimationFrame(animate);
@@ -273,6 +365,27 @@ function setupDango(hero) {
   syncAnimation();
  });
 
+ body.addEventListener('pointerdown', event => {
+  if (motion.matches || activeIndex !== null || press || !event.isPrimary || event.button !== 0) return;
+  const {left, width} = art.getBoundingClientRect();
+  if (!width) return;
+  const x = (event.clientX - left) * 1440 / width - 720;
+  press = {pointerId: event.pointerId, at: elapsed, bias: clamp(x / 350, -1, 1)};
+  hop = null;
+  cheerAt = elapsed;
+ });
+ document.addEventListener('pointerup', event => {
+  if (press?.pointerId !== event.pointerId) return;
+  const remainingPreparation = Math.max(0, hopPreparation - (elapsed - press.at));
+  press = null;
+  startHop(.9, remainingPreparation);
+  cheerAt = elapsed;
+ });
+ document.addEventListener('pointercancel', event => {
+  if (press?.pointerId === event.pointerId) press = null;
+ });
+ window.addEventListener('blur', () => { press = null; });
+
  function show(index, focusHeading = false) {
   const alreadyOpen = activeIndex !== null;
   const previousPanel = panels[activeIndex];
@@ -284,8 +397,10 @@ function setupDango(hero) {
   for (const [position, sector] of sectors.entries()) sector.classList.toggle('is-active', position === index);
   popover.hidden = false;
   hero.classList.add('is-open');
+  press = null;
   startHop(1);
   cheerAt = elapsed;
+  blinkAt = -Infinity;
   nextBlink = Math.max(nextBlink, elapsed + 1.4);
   syncAnimation();
 
