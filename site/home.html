@@ -2,21 +2,20 @@
   <section class="dango-hero" aria-labelledby="hero-title">
     <svg class="dango-art" viewBox="0 0 1440 880" width="1440" height="880" aria-label="绘动产品亮点">
       <defs>
-        <radialGradient id="dango-body-shade" cx="45%" cy="28%" r="75%">
+        <linearGradient id="dango-body-shade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#fffafc"/>
-          <stop offset="1" class="dango-dome-stop"/>
-        </radialGradient>
-        <radialGradient id="dango-shadow-shade">
-          <stop offset="0" class="dango-shadow-stop"/>
-          <stop offset="1" class="dango-shadow-stop" stop-opacity="0"/>
-        </radialGradient>
+          <stop offset=".58" class="dango-dome-stop"/>
+          <stop offset=".9" class="dango-paper-stop"/>
+          <stop offset="1" class="dango-paper-stop"/>
+        </linearGradient>
         <linearGradient id="dango-eye-shade" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" class="dango-eye-light"/>
           <stop offset="1" class="dango-eye-dark"/>
         </linearGradient>
+        <clipPath id="dango-stage-clip"><rect x="-2000" y="-400" width="5440" height="1280"/></clipPath>
         <symbol id="demo-dango" viewBox="0 0 180 150">
           <g transform="translate(-61.2 -55.96) scale(.21)">
-            <use href="#dango-outline" stroke="var(--hero-arc-stroke)" stroke-width="8"/>
+            <path fill="url(#dango-body-shade)" stroke="var(--hero-arc-stroke)" stroke-width="8" d="M720 376C916 376 1092 506 1092 654C1092 742 1048 808 964 830C892 848.8 806 852 720 852C634 852 548 848.8 476 830C392 808 348 742 348 654C348 506 524 376 720 376Z"/>
             <g transform="translate(9 36) rotate(-8 720 526)">
               <ellipse class="dango-cheek" cx="524" cy="596" rx="31" ry="19" transform="rotate(-4 524 596)"/>
               <ellipse class="dango-cheek" cx="916" cy="596" rx="31" ry="19" transform="rotate(4 916 596)"/>
@@ -25,7 +24,7 @@
             </g>
           </g>
         </symbol>
-        <path id="dango-outline" fill="url(#dango-body-shade)" d="M720 376C916 376 1092 506 1092 654C1092 742 1048 808 964 830C892 848.8 806 852 720 852C634 852 548 848.8 476 830C392 808 348 742 348 654C348 506 524 376 720 376Z"/>
+        <path id="dango-outline" fill="url(#dango-body-shade)" d="M720 410C920 410 1098 536 1098 682C1098 766 1056 838 996 880C974 896 962 924 962 956H478C478 924 466 896 444 880C384 838 342 766 342 682C342 536 520 410 720 410Z"/>
         <g id="dango-eye-art">
           <ellipse id="dango-eye-base" rx="41" ry="65" fill="url(#dango-eye-shade)"/>
           <g id="dango-eye-reflection">
@@ -34,20 +33,19 @@
           </g>
         </g>
       </defs>
-      <g aria-hidden="true">
-        <ellipse class="dango-shadow" cx="720" cy="856" rx="285" ry="18"/>
+      <g clip-path="url(#dango-stage-clip)" aria-hidden="true">
         <g class="dango-body">
           <use href="#dango-outline"/>
           <g class="dango-face">
-            <ellipse class="dango-cheek" cx="524" cy="596" rx="31" ry="19" transform="rotate(-4 524 596)"/>
-            <ellipse class="dango-cheek" cx="916" cy="596" rx="31" ry="19" transform="rotate(4 916 596)"/>
-            <g transform="translate(618 526)">
+            <ellipse class="dango-cheek" cx="524" cy="630" rx="31" ry="19" transform="rotate(-4 524 630)"/>
+            <ellipse class="dango-cheek" cx="916" cy="630" rx="31" ry="19" transform="rotate(4 916 630)"/>
+            <g transform="translate(618 560)">
               <g class="dango-eye">
                 <use href="#dango-eye-base"/>
                 <use class="dango-glint" href="#dango-eye-reflection"/>
               </g>
             </g>
-            <g transform="translate(822 526)">
+            <g transform="translate(822 560)">
               <g class="dango-eye">
                 <use href="#dango-eye-base"/>
                 <use class="dango-glint" href="#dango-eye-reflection"/>

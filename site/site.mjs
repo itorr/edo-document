@@ -32,7 +32,6 @@ function setupDango(hero) {
  const art = hero.querySelector('.dango-art');
  const body = hero.querySelector('.dango-body');
  const face = hero.querySelector('.dango-face');
- const shadow = hero.querySelector('.dango-shadow');
  const eyes = [...face.querySelectorAll('.dango-eye')].map(eye => [eye, eye.querySelector('.dango-glint')]);
  const sectors = [...hero.querySelectorAll('.arc-sector')];
  const angles = sectors.map(sector => Number(sector.dataset.angle));
@@ -104,17 +103,17 @@ function setupDango(hero) {
   const scale = 1 + clamp(bodySquash.value, -.045, .055);
   const hop = bodyHop.value < 0 ? 3 * Math.expm1(bodyHop.value / 3) : bodyHop.value;
   const shear = clamp(bodyAngle.velocity * .2, -2.4, 2.4);
-  body.setAttribute('transform', `translate(720 ${845 - hop}) rotate(${bodyAngle.value}) skewX(${shear}) scale(${scale} ${1 / scale}) translate(-720 -845)`);
-  shadow.setAttribute('transform', `translate(720 856) scale(${scale - Math.max(0, hop) * .006} 1) translate(-720 -856)`);
-  face.setAttribute('transform', `translate(${faceX * 30} ${-faceLift.value * 13}) rotate(${faceTilt.value} 720 526)`);
+  body.setAttribute('transform', `translate(720 ${880 - hop}) rotate(${bodyAngle.value}) skewX(${shear}) scale(${scale} ${1 / scale}) translate(-720 -880)`);
+  face.setAttribute('transform', `translate(${faceX * 30} ${-faceLift.value * 13}) rotate(${faceTilt.value} 720 560)`);
   face.style.setProperty('--cheek-scale', 1 + blush * .13);
   face.style.setProperty('--cheek-opacity', .88 + blush * .12);
-  const eyeHeight = (1 + eyeAttention.value * .035) * (1 - blink * .94);
+  const eyeHeight = (1 + eyeAttention.value * .045) * (1 - blink * .94);
+  const glintOpacity = blink > .65 ? clamp(1 - (blink - .65) / .25, 0, 1) : 1;
   for (const [index, [eye, glint]] of eyes.entries()) {
    const side = index === 0 ? 1 : -1;
    eye.setAttribute('transform', `translate(${eyeX * 16} ${-eyeLift.value * 9}) scale(${1 + eyeX * side * .11} ${eyeHeight})`);
    glint.setAttribute('transform', `translate(${eyeX * 10} ${-eyeLift.value * 6 - eyeAttention.value * 2})`);
-   glint.setAttribute('opacity', (1 - blink) ** 2);
+   glint.setAttribute('opacity', glintOpacity);
   }
  }
 
@@ -131,8 +130,8 @@ function setupDango(hero) {
  }
 
  function blinkClosure(age) {
-  const closeTime = .052;
-  const openTime = .104;
+  const closeTime = .042;
+  const openTime = .078;
   if (age < 0 || age >= closeTime + openTime) return 0;
   if (age < closeTime) return 1 - (1 - age / closeTime) ** 2;
   return (1 - (age - closeTime) / openTime) ** 2;
@@ -261,7 +260,7 @@ function setupDango(hero) {
   const {left, top, width, height} = art.getBoundingClientRect();
   if (!width || !height) return;
   const x = (event.clientX - left) * 1440 / width - 720;
-  const up = 526 - (event.clientY - top) * 880 / height;
+  const up = 560 - (event.clientY - top) * 880 / height;
   pointerGaze = {
    angle: clamp(Math.atan2(x, Math.hypot(85, Math.max(0, up))) / radians(1), -75, 75),
    lift: clamp(up / 270, -.65, 1),
@@ -287,7 +286,7 @@ function setupDango(hero) {
   hero.classList.add('is-open');
   startHop(1);
   cheerAt = elapsed;
-  startBlink(elapsed + .05);
+  nextBlink = Math.max(nextBlink, elapsed + 1.4);
   syncAnimation();
 
   const heading = panel.querySelector('h2');
