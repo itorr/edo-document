@@ -510,3 +510,74 @@ function setupDango(hero) {
  }
  syncAnimation();
 }
+
+const showcase = document.querySelector('#showcase');
+if (showcase) setupShowcase(showcase);
+
+function setupShowcase(section) {
+ const tabs = [...section.querySelectorAll('[data-sc-tab]')];
+ const panels = [...section.querySelectorAll('[data-sc-panel]')];
+ if (!tabs.length || !panels.length) return;
+
+ const selectTab = (index, moveFocus = false) => {
+  tabs.forEach((tab, i) => {
+   const active = i === index;
+   tab.setAttribute('aria-selected', String(active));
+   tab.tabIndex = active ? 0 : -1;
+   if (active && moveFocus) tab.focus();
+  });
+  panels.forEach((panel, i) => {
+   panel.hidden = i !== index;
+  });
+ };
+
+ tabs.forEach((tab, index) => {
+  tab.tabIndex = index === 0 ? 0 : -1;
+  tab.addEventListener('click', () => selectTab(index));
+  tab.addEventListener('keydown', event => {
+   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+   event.preventDefault();
+   const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+   selectTab(next, true);
+  });
+ });
+
+ for (const panel of panels) {
+  const shotBtns = [...panel.querySelectorAll('[data-shot]')];
+  const cards = [...panel.querySelectorAll('[data-shot-card]')];
+  const caption = panel.querySelector('.deck-caption');
+  const count = cards.length;
+  if (!count) continue;
+  let activeShot = 0;
+
+  const setShot = nextIndex => {
+   activeShot = (nextIndex + count) % count;
+   shotBtns.forEach((btn, i) => {
+    const active = i === activeShot;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+   });
+   cards.forEach((card, i) => {
+    let pos = 'hidden';
+    if (i === activeShot) pos = 'active';
+    else if (count === 2) pos = 'next';
+    else if (i === (activeShot + 1) % count) pos = 'next';
+    else if (i === (activeShot - 1 + count) % count) pos = 'prev';
+    card.dataset.pos = pos;
+   });
+   if (caption && count > 1) {
+    const label = shotBtns[activeShot]?.querySelector('strong')?.textContent || '';
+    caption.textContent = `${activeShot + 1} / ${count} · ${label}`;
+   }
+  };
+
+  shotBtns.forEach((btn, i) => btn.addEventListener('click', () => setShot(i)));
+  cards.forEach((card, i) => card.addEventListener('click', () => {
+   if (i !== activeShot) setShot(i);
+  }));
+  for (const nav of panel.querySelectorAll('[data-deck-step]')) {
+   nav.addEventListener('click', () => setShot(activeShot + Number(nav.dataset.deckStep)));
+  }
+  setShot(0);
+ }
+}
