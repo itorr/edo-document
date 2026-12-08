@@ -581,3 +581,136 @@ function setupShowcase(section) {
   setShot(0);
  }
 }
+
+const buyRoot = document.querySelector('[data-buy-root]');
+if (buyRoot) setupBuyPage(buyRoot);
+
+function setupBuyPage(root) {
+ const pills = [...root.querySelectorAll('[data-platform]')];
+ const list = root.querySelector('[data-buy-bindings]');
+ const emailInput = root.querySelector('[data-buy-email]');
+ const emailBtn = root.querySelector('[data-buy-email-confirm]');
+ const couponInput = root.querySelector('[data-buy-coupon]');
+ const couponBtn = root.querySelector('[data-buy-coupon-apply]');
+ const submitBtn = root.querySelector('[data-buy-submit]');
+ const statusEl = root.querySelector('[data-buy-status]');
+ if (!pills.length || !list) return;
+
+ const setStatus = (text, tone = '') => {
+  if (!statusEl) return;
+  statusEl.textContent = text;
+  if (tone) statusEl.dataset.tone = tone;
+  else delete statusEl.dataset.tone;
+ };
+
+ const syncEmpty = () => {
+  const hasRows = !!list.querySelector('[data-binding-platform]');
+  const empty = list.querySelector('.binding-empty');
+  if (!hasRows && !empty) {
+   const p = document.createElement('p');
+   p.className = 'binding-empty';
+   p.textContent = '请先在上方点击选择至少一个直播平台';
+   list.append(p);
+  } else if (hasRows && empty) {
+   empty.remove();
+  }
+ };
+
+ const syncPill = (name, selected) => {
+  const pill = pills.find(el => el.dataset.platform === name);
+  if (!pill) return;
+  pill.classList.toggle('is-selected', selected);
+  pill.setAttribute('aria-pressed', String(selected));
+ };
+
+ const addRow = name => {
+  if (list.querySelector(`[data-binding-platform="${CSS.escape(name)}"]`)) return;
+  const row = document.createElement('div');
+  row.className = 'binding-row';
+  row.dataset.bindingPlatform = name;
+
+  const label = document.createElement('span');
+  label.className = 'binding-platform';
+  label.textContent = name;
+
+  const input = document.createElement('input');
+  input.className = 'binding-nick';
+  input.type = 'text';
+  input.placeholder = '填写该平台昵称';
+  input.setAttribute('aria-label', `${name} 昵称`);
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'binding-remove';
+  remove.dataset.removePlatform = name;
+  remove.textContent = '移除';
+
+  row.append(label, input, remove);
+  list.append(row);
+  syncPill(name, true);
+  syncEmpty();
+  input.focus();
+ };
+
+ const removeRow = name => {
+  const row = list.querySelector(`[data-binding-platform="${CSS.escape(name)}"]`);
+  if (row) row.remove();
+  syncPill(name, false);
+  syncEmpty();
+ };
+
+ for (const pill of pills) {
+  pill.addEventListener('click', () => {
+   const name = pill.dataset.platform;
+   if (pill.classList.contains('is-selected')) removeRow(name);
+   else addRow(name);
+  });
+ }
+
+ list.addEventListener('click', event => {
+  const btn = event.target.closest('[data-remove-platform]');
+  if (!btn) return;
+  removeRow(btn.dataset.removePlatform);
+ });
+
+ emailBtn?.addEventListener('click', () => {
+  const value = emailInput?.value.trim() || '';
+  if (!value || !emailInput.checkValidity()) {
+   setStatus('请先填写有效的邮箱地址。', 'accent');
+   emailInput?.focus();
+   return;
+  }
+  setStatus('邮箱格式已确认；官网支付与查单接口接入后，点击此处即可查询已购记录或改绑平台。', 'accent');
+ });
+
+ couponBtn?.addEventListener('click', () => {
+  const code = couponInput?.value.trim() || '';
+  if (!code) {
+   setStatus('请先输入优惠码再点击应用。');
+   couponInput?.focus();
+   return;
+  }
+  setStatus('官网支付接口接入后将自动校验优惠码并更新实付金额。', 'accent');
+ });
+
+ submitBtn?.addEventListener('click', () => {
+  const email = emailInput?.value.trim() || '';
+  const rows = [...list.querySelectorAll('[data-binding-platform]')];
+  const emptyNick = rows.find(row => !(row.querySelector('.binding-nick')?.value.trim()));
+  if (!email || !emailInput.checkValidity()) {
+   setStatus('请先填写有效的邮箱地址。', 'accent');
+   emailInput?.focus();
+   return;
+  }
+  if (!rows.length) {
+   setStatus('请至少选择一个直播平台并填写昵称。', 'accent');
+   return;
+  }
+  if (emptyNick) {
+   setStatus(`请填写「${emptyNick.dataset.bindingPlatform}」的昵称。`, 'accent');
+   emptyNick.querySelector('.binding-nick')?.focus();
+   return;
+  }
+  setStatus('信息填写完整；官网支付接口尚未正式接入，接入后将直接拉起收银台并等待付款确认。', 'accent');
+ });
+}

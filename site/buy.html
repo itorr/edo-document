@@ -1,60 +1,82 @@
 <main id="main" class="edo-buy">
-  <section class="buy-hero" aria-labelledby="buy-title">
-    <div class="buy-copy">
-      <p class="buy-status"><span class="buy-dot" aria-hidden="true"></span>官网购买暂未开放 · 计划在 Steam 发布</p>
-      <h1 id="buy-title">绘动 <em>Windows 版</em></h1>
-      <p class="buy-lead">面向 Windows 的 Live2D 虚拟形象动捕工具。官网购买暂未开放，上架 Steam 或开放后会第一时间在这里更新。</p>
-      <dl class="buy-meta">
+  <section class="buy-sheet" aria-labelledby="buy-title" data-buy-root>
+    <header class="buy-head">
+      <div class="buy-product">
+        <img src="/assets/logo.png" width="48" height="48" alt="">
         <div>
-          <dt>支持平台</dt>
-          <dd>Windows 桌面端</dd>
+          <h1 id="buy-title">绘动 <em>Windows 版</em></h1>
+          <p class="buy-sub">购买后注册码发至邮箱，打开绘动即可激活。</p>
         </div>
-        <div>
-          <dt>发布计划</dt>
-          <dd>计划上架 Steam</dd>
-        </div>
-        <div>
-          <dt>配套面捕</dt>
-          <dd>摄像头 / iPhone</dd>
-        </div>
-      </dl>
-      <div class="buy-actions">
-        <a class="home-primary" href="/docs/quickstart/">先看快速开始 <span aria-hidden="true">→</span></a>
-        <a class="home-secondary" href="/docs/">查看使用说明</a>
-        <a class="landing-link" href="/#showcase">回首页看实机演示</a>
       </div>
-    </div>
-    <div class="buy-visual" aria-hidden="true">
-      <div class="buy-stage-card">
-        <img class="buy-screen" src="/assets/screens/screen-home.png" width="720" height="1092" alt="">
-        <div class="buy-badge">
-          <img src="/assets/logo.png" width="44" height="44" alt="">
-          <div>
-            <strong>绘动 edo</strong>
-            <span>Windows 版</span>
+      <div class="buy-price" data-buy-slot="price" aria-label="价格">
+        <strong class="buy-price-now">¥69</strong>
+        <del class="buy-price-origin">¥138</del>
+        <span class="buy-price-tag">5折</span>
+      </div>
+    </header>
+
+    <div class="buy-form" data-buy-slot="form">
+      <div class="buy-block" data-buy-slot="email">
+        <label class="buy-label" for="buy-email">邮箱</label>
+        <div class="buy-inline">
+          <input id="buy-email" class="buy-input" type="email" inputmode="email" autocomplete="email" placeholder="输入用于接收注册码的邮箱" data-buy-email>
+          <button type="button" class="buy-btn-soft" data-buy-email-confirm>确认</button>
+        </div>
+      </div>
+
+      <div class="buy-block" data-buy-slot="platforms">
+        <div class="buy-label-row">
+          <span class="buy-label">绑定平台与昵称</span>
+          <span class="buy-hint">至少选择一个平台，填写昵称</span>
+        </div>
+        <div class="platform-pills" role="group" aria-label="选择直播平台" data-buy-platforms>
+          <button type="button" class="platform-pill is-selected" aria-pressed="true" data-platform="B 站">B 站</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="抖音">抖音</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="快手">快手</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="小红书">小红书</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="斗鱼">斗鱼</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="虎牙">虎牙</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="微信视频号">微信视频号</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="Twitch">Twitch</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="YouTube">YouTube</button>
+          <button type="button" class="platform-pill" aria-pressed="false" data-platform="其他">其他</button>
+        </div>
+
+        <div class="binding-list" data-buy-bindings aria-live="polite">
+          <div class="binding-row" data-binding-platform="B 站">
+            <span class="binding-platform">B 站</span>
+            <input class="binding-nick" type="text" placeholder="填写该平台昵称" aria-label="B 站 昵称">
+            <button type="button" class="binding-remove" data-remove-platform="B 站">移除</button>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="buy-overview" aria-labelledby="buy-overview-title">
-    <h2 id="buy-overview-title" class="sr-only">入手前先了解</h2>
-    <article class="buy-card">
-      <p class="buy-card-index">01 / 运行环境</p>
-      <h3>打开就能用，不挑面捕设备</h3>
-      <p>支持 Windows 电脑常见摄像头直接开播，也可以搭配 <a href="/docs/ios/">iPhone 绘动面捕</a> 局域网无线直连。</p>
-    </article>
-    <article class="buy-card">
-      <p class="buy-card-index">02 / 核心功能</p>
-      <h3>面捕、调参与直播导出都在一起</h3>
-      <p>涵盖表情动作热键、平滑与曲线精调、图层显隐染色、Spout2 透明进 OBS，以及全分辨率 PNG 与分层 TIFF 导出。</p>
-    </article>
-    <article class="buy-card">
-      <p class="buy-card-index">03 / 使用须知</p>
-      <h3>授权范围与声明说明</h3>
-      <p>软件内置 Live2D Cubism SDK，关于商业使用门槛、模型授权与字体许可，可先查阅 <a href="/docs/terms/">使用声明</a>。</p>
-    </article>
+      <div class="buy-block" data-buy-slot="coupon">
+        <label class="buy-label" for="buy-coupon">优惠码（选填）</label>
+        <div class="buy-inline">
+          <input id="buy-coupon" class="buy-input" type="text" autocomplete="off" placeholder="如有优惠码请在此输入" data-buy-coupon>
+          <button type="button" class="buy-btn-soft" data-buy-coupon-apply>应用</button>
+        </div>
+      </div>
+
+      <div class="buy-checkout" data-buy-slot="checkout">
+        <div class="buy-pay-actions" data-buy-actions>
+          <button type="button" class="buy-btn-primary" data-buy-submit>立即购买</button>
+          <button type="button" class="buy-btn-soft" data-buy-resume hidden>继续付款</button>
+        </div>
+        <p class="buy-feedback" data-buy-status aria-live="polite">官网支付接口接入中，暂未正式开放下单。</p>
+      </div>
+    </div>
+
+    <aside class="buy-license" aria-labelledby="buy-license-title">
+      <h2 id="buy-license-title">授权声明</h2>
+      <ul>
+        <li>正式版购买后长期有效。</li>
+        <li>安装后打开绘动，输入邮件中的注册码即可使用。</li>
+        <li>重新下载或改绑平台时，填写购买邮箱，点击「确认」。</li>
+      </ul>
+      <p class="buy-license-links"><a href="/docs/quickstart/">快速开始</a> · <a href="/docs/terms/">使用声明</a></p>
+    </aside>
   </section>
 
   <div class="home-themes"><span aria-hidden="true">网站配色</span><fieldset><legend class="sr-only">网站配色</legend><label data-color="pink" title="樱花粉"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple" title="浅紫"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue" title="晴空蓝"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green" title="薄荷绿"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
