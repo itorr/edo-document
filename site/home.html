@@ -42,8 +42,12 @@
         <ellipse class="dango-contact-left" cx="404" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
         <ellipse class="dango-contact-right" cx="1036" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
         <g class="dango-face">
-          <ellipse class="dango-cheek" cx="524" cy="630" rx="31" ry="19" transform="rotate(-4 524 630)"/>
-          <ellipse class="dango-cheek" cx="916" cy="630" rx="31" ry="19" transform="rotate(4 916 630)"/>
+          <g transform="translate(520 628) rotate(5)">
+            <ellipse class="dango-cheek" rx="31" ry="19"/>
+          </g>
+          <g transform="translate(920 628) rotate(-5)">
+            <ellipse class="dango-cheek" rx="31" ry="19"/>
+          </g>
           <g transform="translate(618 560)">
             <g class="dango-eye">
               <use href="#dango-eye-base"/>
