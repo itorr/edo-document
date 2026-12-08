@@ -207,31 +207,83 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
 .feature-popover {
   position: relative;
   align-self: start;
-  width: min(100%, 620px);
+  width: min(100%, 660px);
   margin-top: 0;
-  padding: 10px 18px;
+  padding: 14px 18px 12px;
   border: 1px solid var(--hero-arc-stroke);
   border-radius: 22px;
   background: var(--paper);
   box-shadow: 0 14px 45px var(--shadow);
   font-size: 12.5px;
-  line-height: 1.46;
+  line-height: 1.48;
 }
-.feature-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; padding-right: 40px; }
-.feature-popover .feature-category { margin: 0; font-size: 11px; color: var(--accent-hover); }
+.feature-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; padding-right: 40px; }
+.feature-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--white);
+  font: 600 11px/1 system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+.feature-popover .feature-category { margin: 0; font-size: 12px; color: var(--accent-hover); }
 .feature-popover h2 { font-size: clamp(19px, 2.2vw, 22px); line-height: 1.2; }
 .feature-popover h2:focus { outline: none; }
-.feature-popover p { margin: 3px 0; }
-.feature-popover ul { margin: 3px 0; padding-inline-start: 1.25em; }
-.feature-popover li { margin-block: 1px; }
-.feature-popover li::marker { color: var(--accent); }
-.feature-popover code { font-size: .94em; overflow-wrap: anywhere; }
-.feature-popover .landing-link { padding-block: 2px; }
+.feature-lead { margin: 6px 0 10px; color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.feature-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.feature-points li {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.feature-points strong {
+  color: var(--accent-hover);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.feature-points span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.48;
+}
+.feature-popover code {
+  font-size: .92em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--control);
+  color: var(--accent-hover);
+  overflow-wrap: anywhere;
+}
+.feature-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.feature-popover .landing-link { padding: 4px 2px; font-weight: 500; }
 .feature-popover button {
   border: 0;
   border-radius: 11px;
   min-height: 32px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   background: var(--control);
   color: var(--accent-hover);
   font: inherit;
@@ -248,7 +300,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
   font-size: 20px;
   line-height: 1;
 }
-.feature-pagination { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; }
+.feature-pagination { display: flex; align-items: center; gap: 6px; margin-top: 0; }
+.feature-counter { min-width: 34px; text-align: center; color: var(--muted); font-size: 11px; }
 
 .landing-showcase { padding: 60px 24px 56px; }
 .landing-showcase > h2 { font-size: clamp(29px, 4.1vw, 46px); margin-bottom: 10px; }
@@ -436,8 +489,10 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
   }
   .feature-shortcuts a:hover { background: var(--control); }
   .feature-shortcuts a[aria-expanded=true] { background: var(--accent); color: white; }
-  .feature-popover { padding: 17px 15px 14px; font-size: 13px; }
-  .feature-popover button { min-height: 44px; }
+  .feature-popover { padding: 14px 14px 12px; font-size: 12.5px; }
+  .feature-points { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .feature-points li { padding: 8px 10px; }
+  .feature-popover button { min-height: 40px; }
   .feature-popover .feature-close { inset: 8px 8px auto auto; }
 }
 @media (prefers-reduced-motion: reduce) {
