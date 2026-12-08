@@ -276,65 +276,65 @@
 
   <section id="showcase" class="landing-showcase" aria-labelledby="showcase-title">
     <h2 id="showcase-title">实机演示精选</h2>
-    <p class="showcase-lead">基于绘动真实控制台与 iOS 面捕界面整理，五个切面直观呈现双源面捕、原生性能、精细绑定、多格式输出与实时特效扩展。</p>
+    <p class="showcase-lead">基于绘动新版竖屏控制台与 iOS 面捕实机界面整理，五个切面直观呈现双源面捕、显存优化、双层调参、直播导出与主题扩展。</p>
     <div class="showcase-grid">
       <article class="showcase-card showcase-wide">
         <figure class="demo-frame" data-screenshot-slot="tracking">
           <img src="/assets/showcase-1-live.png" width="1600" height="900" loading="lazy" decoding="async"
-               alt="绘动 edo 实机面捕控制台与 iPhone 绘动面捕界面组合：左侧为 iPhone TrueDepth 网格实机画面，右侧为控制台面捕页、ARKit 52 原始数据点与麦克风嘴型辅助面板。">
+               alt="绘动 edo 新版粉色竖屏控制台与 iPhone 绘动面捕实机组合：左侧为 iPhone TrueDepth 实机画面，右侧为面捕连接页（UDP 39540、自动发现、60 FPS 与低延迟平滑）与主控制台（表情快捷键与动作列表）。">
         </figure>
         <div class="showcase-copy">
-          <p class="showcase-tag">01 / 双源面捕 · ARKit 原始数据与语音口型</p>
-          <h3><a href="/docs/tracking/">iPhone 局域网自动发现直连，实时监测每一路输入 <span aria-hidden="true">↗</span></a></h3>
-          <p>支持普通摄像头与 iPhone 绘动面捕双源接入，开启 Bonjour 自动发现即可经 UDP 39540 低延迟直连；控制台内可直接查看 ARKit 52 原始数据点、做一键校准，并叠加麦克风嘴型辅助。</p>
+          <p class="showcase-tag">01 / 双源面捕 · 自动发现与表情控制台</p>
+          <h3><a href="/docs/tracking/">iPhone 无线直连低延迟面捕，表情与动作一键切换 <span aria-hidden="true">↗</span></a></h3>
+          <p>支持普通摄像头与 iPhone ARKit 双源面捕，开启自动发现经 UDP 39540 直连并支持面捕矫正、水平校准与低延迟平滑；主控制台集中管理当前模型的表情快捷键与动作触发。</p>
         </div>
       </article>
 
       <article class="showcase-card">
         <figure class="demo-frame" data-screenshot-slot="settings">
           <img src="/assets/showcase-2-perf.png" width="1600" height="900" loading="lazy" decoding="async"
-               alt="绘动 edo 真实性能与低占用面板、Live2D 渲染选项（ULSP 纹理优化与 BC7 边缘保护）及 MO.v2.7 16×4K 显存实测对比。">
+               alt="绘动 edo 新版粉色竖屏设置页（自动启动面捕、优化模型加载、纹理分辨率与物理演算）及 MO.v2.7 16×4K 模型显存与加载速度实测对比。">
         </figure>
         <div class="showcase-copy">
-          <p class="showcase-tag">02 / 原生 C++ D3D11 · ULSP / BC7 纹理优化</p>
-          <h3><a href="/docs/settings/">帧耗时一目了然，原画质也能大幅省显存 <span aria-hidden="true">↗</span></a></h3>
-          <p>在「性能」页实时掌控 FPS、帧更新与渲染耗时，并独立调节物理帧率与强度；开启「ULSP 纹理优化」与 BC7 边缘保护后，16×4K 重型模型显存实测可从 1365 MiB 降至 341 MiB。</p>
+          <p class="showcase-tag">02 / 画质与负载 · 显存优化与独立物理</p>
+          <h3><a href="/docs/settings/">开启优化模型加载，原画质也能大幅省显存 <span aria-hidden="true">↗</span></a></h3>
+          <p>设置页可独立调节渲染帧率（30 / 60）、纹理分辨率（25% / 50% / 100%）与物理帧率强度；开启「优化模型加载」后，16×4K 重型模型实测显存峰值可从 1365 MiB 降至 341 MiB。</p>
         </div>
       </article>
 
       <article class="showcase-card">
         <figure class="demo-frame" data-screenshot-slot="binding">
           <img src="/assets/showcase-3-rig.png" width="1600" height="900" loading="lazy" decoding="async"
-               alt="绘动 edo 真实 VTS 输入映射交互工作台、表情与快捷键管理表及 ArtMesh 图层分组调色工作台界面。">
+               alt="绘动 edo 新版粉色竖屏控制台三联实机界面：面捕转换页瞬态平滑双折线图与实时数值条、模型绑定页曲线编辑弹窗、以及 ArtMesh 图层分组显隐与染色界面。">
         </figure>
         <div class="showcase-copy">
-          <p class="showcase-tag">03 / 参数映射工作台 · 表情热键与 ArtMesh 图层</p>
-          <h3><a href="/docs/binding/">可视化精调每条参数，表情与部件随手掌控 <span aria-hidden="true">↗</span></a></h3>
-          <p>输入范围、中性目标、VTS 平滑与缓慢归正一屏可视化直调，随独立 <code>.uvtb</code> 档案自动保存；配合表情组合快捷键与 ArtMesh 预览点选、分组显隐和乘色/屏幕色调色，细节打磨顺手高效。</p>
+          <p class="showcase-tag">03 / 双层精调 · 瞬态平滑与 ArtMesh 图层</p>
+          <h3><a href="/docs/binding/">输入转换与模型绑定分开调，曲线图层一屏掌控 <span aria-hidden="true">↗</span></a></h3>
+          <p>面捕「转换」页实时对比平滑前后波形与各通道数值，模型「绑定」页支持弹窗直调线性 / 柔和 / 灵敏自定义曲线；「图层」页支持 ArtMesh 点选、分组显隐与乘色 / 屏幕色染色。</p>
         </div>
       </article>
 
       <article class="showcase-card">
         <figure class="demo-frame" data-screenshot-slot="output">
           <img src="/assets/showcase-4-output.png" width="1600" height="900" loading="lazy" decoding="async"
-               alt="绘动 edo 真实输出与渲染面板（Spout2、渲染显卡、多比例分辨率预设、透明桌面层预览）与截图导出面板（全分辨率 PNG 与 Photoshop 分层 TIFF）。">
+               alt="绘动 edo 新版粉色竖屏设置页（7 色配色、Spout2、添加到 OBS、PNG 与分层 TIFF 导出、绿幕及透明视频录制）与模型库实机界面（春日、小桃、晚安示例模型卡片）。">
         </figure>
         <div class="showcase-copy">
-          <p class="showcase-tag">04 / Spout2 直播直出 · 多比例预设与分层 TIFF</p>
-          <h3><a href="/docs/output/">透明通道零绿边进 OBS，一键导 Photoshop 分层立绘 <span aria-hidden="true">↗</span></a></h3>
-          <p>支持指定渲染显卡、横竖屏分辨率预设与透明/桌面壁纸层预览，经 Spout2 将干净透明画面直送 OBS；内置「截图」工坊支持当前画面 PNG、全分辨率全身 PNG 及完整保留图层文件夹的分层 TIFF。</p>
+          <p class="showcase-tag">04 / 直播直出 · 多格式导出与模型库</p>
+          <h3><a href="/docs/output/">Spout2 零绿边进 OBS，静帧分层图与模型库顺手管 <span aria-hidden="true">↗</span></a></h3>
+          <p>一键开启 Spout2 并添加到 OBS、直播姬或直播伴侣，内置截图 PNG、全分辨率 PNG、分层 TIFF 与绿幕 / 透明视频录制；点击左上角图标进入模型库，导入扫描与切换模型一步到位。</p>
         </div>
       </article>
 
       <article class="showcase-card">
         <figure class="demo-frame" data-screenshot-slot="api">
           <img src="/assets/showcase-5-api.png" width="1600" height="900" loading="lazy" decoding="async"
-               alt="绘动 edo 真实背景完整渲染与 GPU 实时视觉效果面板（轮廓光、描边、外发光、联动调色）及开放 API v2 共享内存与 WebSocket 互动扩展。">
+               alt="绘动 edo 新版竖屏控制台多主题配色（紫色与粉色实机界面、运动扩展与麦克风嘴型语音辅助）及开放 API v2 共享内存与 WebSocket JSON-RPC 调用示例。">
         </figure>
         <div class="showcase-copy">
-          <p class="showcase-tag">05 / 完整渲染与 GPU 视觉特效 · 开放 API v2</p>
-          <h3><a href="/docs/api/">轮廓光与背景联动调色，加上本机 API 自由扩展玩法 <span aria-hidden="true">↗</span></a></h3>
-          <p>切换完整渲染模式即可加载图片/视频背景并启用轻量三段 GPU 视觉效果（轮廓光、描边、联动调色、镜头模糊）；同时开放共享内存与本机 WebSocket（<code>48991</code> 端口），轻松接入礼物砸头等互动插件。</p>
+          <p class="showcase-tag">05 / 多主题配色 · 语音辅助与开放 API v2</p>
+          <h3><a href="/docs/api/">7 种官方配色随心换，加上本机 API 自由扩展互动 <span aria-hidden="true">↗</span></a></h3>
+          <p>控制台内置多种清爽配色主题，并支持运动扩展与麦克风嘴型语音辅助；同时开放 Windows 共享内存与本机 WebSocket（<code>48991</code> 端口），轻松接入礼物砸头等弹幕互动插件。</p>
         </div>
       </article>
     </div>
