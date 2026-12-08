@@ -10,8 +10,8 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"',
 const url=id=>id==='index'?'/docs/':`/docs/${id}/`;
 function shell(title,path,body){
  const home=path==='/';
- const nav=[['/','首页',home],['/docs/quickstart/','快速开始',path.startsWith('/docs/')],['/buy/','购买',path.startsWith('/buy/')]]
-  .map(([href,label,current])=>`<a href="${href}"${current?' aria-current="page"':''}>${label}</a>`).join('');
+ const nav=[['/','首页',home,''],['/docs/quickstart/','快速开始',path.startsWith('/docs/'),''],['/buy/','购买',path.startsWith('/buy/'),'nav-buy']]
+  .map(([href,label,current,cls])=>`<a href="${href}"${cls?` class="${cls}"`:''}${current?' aria-current="page"':''}>${label}</a>`).join('');
  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} · 绘动 edo</title><meta name="description" content="绘动 edo，面向 Windows 的 Live2D 形象工具。管理模型，连接面捕，准备直播与录制。"><link rel="canonical" href="${origin}${path}"><meta property="og:title" content="${escape(title)} · 绘动 edo"><meta property="og:image" content="${origin}/assets/logo.png"><meta property="og:type" content="website"><meta name="theme-color" content="#fff7fb"><link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/assets/site.css?v=${assetVersion}"><script type="module" src="/assets/site.mjs?v=${assetVersion}"></script></head><body${home?' class="is-home"':''}><a class="skip" href="#main">跳到正文</a><div class="masthead"><header class="header"${home?' data-home':''}><a class="brand masthead-logo" href="/" aria-label="绘动首页"><img src="/assets/logo.png" width="44" height="44" alt=""><span class="brand-name">绘动<strong>edo</strong></span></a><nav aria-label="主导航">${nav}</nav></header></div>${body}<footer><a class="brand" href="/">绘动 edo</a><span>让每一个表情，都成为你</span><small><a href="/docs/terms/">使用声明</a></small></footer></body></html>`;
 }
 await mkdir('dist/assets',{recursive:true});
