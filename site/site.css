@@ -308,115 +308,54 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
 .showcase-lead { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
 .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .showcase-card {
+  position: relative;
   min-width: 0;
   padding: 12px;
   border: 1px solid var(--control);
   border-radius: 26px;
   background: var(--paper);
+  transition: transform .26s ease, box-shadow .26s ease, border-color .26s ease;
+}
+.showcase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--hero-arc-stroke);
+  box-shadow: 0 18px 42px var(--shadow);
 }
 .showcase-wide { grid-column: 1 / -1; }
 .showcase-copy { padding: 16px 12px 10px; }
-.showcase-copy .showcase-tag { margin: 0 0 6px; color: var(--accent-hover); font-size: 12px; }
+.showcase-copy .showcase-tag { margin: 0 0 6px; color: var(--accent-hover); font-size: 12px; font-weight: 500; }
 .showcase-copy h3 { font-size: clamp(19px, 2.3vw, 25px); }
-.showcase-copy h3 a span { display: inline-block; margin-left: .15em; color: var(--accent-hover); font-size: .72em; }
-.showcase-copy > p:last-child { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.showcase-copy h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.showcase-copy h3 a:focus-visible { outline: none; }
+.showcase-card:has(h3 a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
+.showcase-copy h3 a span { display: inline-block; margin-left: .15em; color: var(--accent-hover); font-size: .72em; transition: transform .2s ease; }
+.showcase-card:hover .showcase-copy h3 a span { transform: translate(2px, -2px); }
+.showcase-copy > p:last-child { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.72; }
+.showcase-copy code {
+  font-size: .9em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--accent-hover);
+}
 .demo-frame {
-  container-type: inline-size;
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
+  margin: 0;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border: 1px solid var(--control);
   border-radius: 17px;
-  background: radial-gradient(ellipse at 25% 0, var(--soft), transparent 68%), var(--stage);
-}
-.demo-frame > img { width: 100%; height: 100%; object-fit: cover; }
-.demo-frame figcaption {
-  position: absolute;
-  inset: auto 2.5% 3.5% auto;
-  padding: 2px 8px;
-  border-radius: 20px;
-  background: var(--hero-arc-hover);
-  color: var(--accent-hover);
-  font-size: clamp(9px, 2.1cqw, 12px);
-}
-.demo-window, .demo-curve-pair {
-  width: 84%;
-  margin-bottom: 4%;
-  color: var(--ink);
-  font-size: 3cqw;
-  line-height: 1.4;
-}
-.demo-window {
-  display: grid;
-  gap: .6em;
-  padding: .7em;
-  border: 1px solid var(--hero-arc-stroke);
-  border-radius: .9em;
-  background: var(--paper);
-  box-shadow: 0 .7em 2em var(--shadow);
-}
-.demo-window-bar {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  padding: .3em .45em .5em;
-  color: var(--accent-hover);
-}
-.demo-window-bar i {
-  width: .46em;
-  height: .46em;
-  margin-left: auto;
-  border-radius: 50%;
-  background: var(--tint);
-  box-shadow: -.7em 0 var(--tint), -1.4em 0 var(--tint);
-}
-.demo-console {
-  width: 82%;
-  font-size: 2.8cqw;
-}
-.demo-console-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: .6em; }
-.demo-console-controls { display: grid; align-content: center; gap: .45em; }
-.demo-preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-width: 0;
-  border-radius: .6em;
-  background: repeating-linear-gradient(45deg, var(--soft) 0 .5em, var(--hero-dome) .5em 1em);
-}
-.demo-preview > span { position: absolute; top: .6em; left: .7em; color: var(--accent-hover); font-size: .8em; }
-.demo-preview svg { display: block; width: 82%; margin: .95em 0 .25em; }
-.demo-panel, .demo-settings .demo-row, .demo-api-route {
-  display: grid;
-  gap: .42em;
-  padding: .62em;
-  border-radius: .55em;
   background: var(--soft);
 }
-.demo-row, .demo-options, .demo-flow { display: flex; align-items: center; gap: .36em; }
-.demo-row { justify-content: space-between; }
-.demo-settings .demo-row { display: flex; }
-.demo-options > *, .demo-control, .demo-flow > span:nth-child(odd) {
-  padding: .23em .48em;
-  border-radius: .45em;
-  background: var(--control);
-  color: var(--accent-hover);
-  white-space: nowrap;
+.demo-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .36s cubic-bezier(.22, 1, .36, 1);
 }
-.demo-panel .demo-control { justify-self: start; }
-.demo-slider { width: 36%; height: .34em; border-radius: 1em; background: linear-gradient(90deg, var(--accent) 52%, var(--control) 52%); }
-.demo-curve-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65em; }
-.demo-curve-pair .demo-panel { border: 1px solid var(--hero-arc-stroke); padding: .75em; }
-.demo-curve-pair .demo-panel > span { color: var(--accent-hover); font-size: .83em; }
-.demo-curve { width: 100%; fill: var(--accent); }
-.demo-curve path { fill: none; }
-.demo-axis { stroke: var(--tint); stroke-width: 1; }
-.demo-curve-line { stroke: var(--accent); stroke-width: 2.5; }
-.demo-output .demo-flow { justify-content: space-between; background: var(--soft); border-radius: .55em; padding: .55em; }
-.demo-output .demo-row { padding: .38em .55em; }
-.demo-api-route { gap: .12em; }
-.demo-api code { color: var(--accent-hover); font-size: .86em; }
+.showcase-card:hover .demo-frame > img { transform: scale(1.016); }
 
 .edo-landing > .landing-purchase {
   display: grid;
@@ -496,6 +435,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
   .feature-popover .feature-close { inset: 8px 8px auto auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .arc-tile, .arc-tile path, .arc-tile text { transition: none; }
-  .arc-tile { transform: none; }
+  .arc-tile, .arc-tile path, .arc-tile text,
+  .showcase-card, .showcase-copy h3 a span, .demo-frame > img { transition: none; }
+  .arc-tile, .showcase-card:hover, .showcase-card:hover .showcase-copy h3 a span, .showcase-card:hover .demo-frame > img { transform: none; }
 }
