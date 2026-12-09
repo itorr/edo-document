@@ -1,23 +1,343 @@
-<main id="main" class="edo-home">
-  <section class="intro" aria-labelledby="intro-title">
-    <div class="intro-copy">
-      <h1 id="intro-title">让形象，<br><em>自在动起来。</em></h1>
-      <p class="intro-description">连接你的表情和 Live2D 形象，<br>轻松准备每一次出镜。</p>
-      <div class="intro-actions"><a class="home-primary" href="/docs/quickstart/">快速开始</a><a class="home-secondary" href="/docs/">使用说明书</a></div>
-      <p class="intro-availability">Windows · 计划在 Steam 发布</p>
+<main id="main" class="edo-landing">
+  <section class="dango-hero" aria-labelledby="hero-title">
+    <svg class="dango-art" viewBox="0 0 1440 880" width="1440" height="880" aria-label="绘动产品亮点">
+      <defs>
+        <linearGradient id="dango-body-shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fffafc"/>
+          <stop offset=".56" class="dango-dome-stop"/>
+          <stop offset=".9" class="dango-paper-stop"/>
+          <stop offset="1" class="dango-paper-stop"/>
+        </linearGradient>
+        <linearGradient id="dango-eye-shade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" class="dango-eye-light"/>
+          <stop offset="1" class="dango-eye-dark"/>
+        </linearGradient>
+        <radialGradient id="dango-crease-shade">
+          <stop offset="0" class="dango-crease-stop"/>
+          <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="dango-stage-clip"><rect x="-2000" y="-400" width="5440" height="1280"/></clipPath>
+        <g id="dango-eye-art">
+          <ellipse id="dango-eye-base" rx="41" ry="65" fill="url(#dango-eye-shade)"/>
+          <g id="dango-eye-reflection">
+            <ellipse cx="11" cy="-26" rx="10.5" ry="15" transform="rotate(-14 11 -26)" fill="#fffafc"/>
+            <circle cx="-10" cy="22" r="4" fill="#fffafc" opacity=".28"/>
+          </g>
+        </g>
+      </defs>
+      <g aria-hidden="true">
+        <path class="dango-shape" clip-path="url(#dango-stage-clip)" fill="url(#dango-body-shade)"
+          d="M 720 418 C 914 418 1098 556 1098 724 C 1098 801.28 1056 823.36 1056 862 C 1056 873.7 1062.72 880 1070 880 L 1094 880 L 1094 904 L 346 904 L 346 880 L 370 880 C 377.28 880 384 873.7 384 862 C 384 823.36 342 801.28 342 724 C 342 556 526 418 720 418 Z"/>
+        <ellipse class="dango-contact-left" cx="404" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
+        <ellipse class="dango-contact-right" cx="1036" cy="878" rx="52" ry="7" opacity=".13" fill="url(#dango-crease-shade)"/>
+        <g class="dango-face">
+          <g transform="translate(520 628) rotate(5)">
+            <ellipse class="dango-cheek" rx="31" ry="19"/>
+          </g>
+          <g transform="translate(920 628) rotate(-5)">
+            <ellipse class="dango-cheek" rx="31" ry="19"/>
+          </g>
+          <g transform="translate(618 560)">
+            <g class="dango-eye">
+              <use href="#dango-eye-base"/>
+              <use class="dango-glint" href="#dango-eye-reflection"/>
+            </g>
+          </g>
+          <g transform="translate(822 560)">
+            <g class="dango-eye">
+              <use href="#dango-eye-base"/>
+              <use class="dango-glint" href="#dango-eye-reflection"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 同心圆心 (720, 760)，内外半径 445 / 605，切角半径 22，4 扇区总跨角 132°、间隔 3°。 -->
+      <a class="arc-sector" href="/docs/settings/" data-index="0" data-angle="-50.625" aria-label="轻快省显存">
+        <use class="arc-hit" href="#arc-sector-shape-0" aria-hidden="true"/>
+        <g class="arc-tile" style="--lift-x: -6.96px; --lift-y: -5.71px">
+          <path id="arc-sector-shape-0" d="M 187.40 522.87 A 22 22 0 0 1 176.98 493.24 A 605 605 0 0 1 352.43 279.46 A 22 22 0 0 1 383.52 283.90 L 450.47 378.63 A 22 22 0 0 1 446.34 409.10 A 445 445 0 0 0 322.45 560.05 A 22 22 0 0 1 293.37 570.05 Z"/>
+          <text transform="translate(314.17 426.94) rotate(-50.625)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-label" x="0" y="-11">轻快省显存</tspan>
+            <tspan class="arc-caption" x="0" y="27">原生渲染 · 边播边玩</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/tracking/" data-index="1" data-angle="-16.875" aria-label="双源面捕">
+        <use class="arc-hit" href="#arc-sector-shape-1" aria-hidden="true"/>
+        <g class="arc-tile" style="--lift-x: -2.61px; --lift-y: -8.61px">
+          <path id="arc-sector-shape-1" d="M 408.90 266.94 A 22 22 0 0 1 416.70 236.52 A 605 605 0 0 1 681.35 156.24 A 22 22 0 0 1 704.74 177.20 L 707.78 293.16 A 22 22 0 0 1 687.41 316.20 A 445 445 0 0 0 500.53 372.88 A 22 22 0 0 1 470.80 365.05 Z"/>
+          <text transform="translate(567.60 257.61) rotate(-16.875)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-label" x="0" y="-11">双源面捕</tspan>
+            <tspan class="arc-caption" x="0" y="27">摄像头 / iPhone</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/models/" data-index="2" data-angle="16.875" aria-label="模型与表情">
+        <use class="arc-hit" href="#arc-sector-shape-2" aria-hidden="true"/>
+        <g class="arc-tile" style="--lift-x: 2.61px; --lift-y: -8.61px">
+          <path id="arc-sector-shape-2" d="M 735.26 177.20 A 22 22 0 0 1 758.65 156.24 A 605 605 0 0 1 1023.30 236.52 A 22 22 0 0 1 1031.10 266.94 L 969.20 365.05 A 22 22 0 0 1 939.47 372.88 A 445 445 0 0 0 752.59 316.20 A 22 22 0 0 1 732.22 293.16 Z"/>
+          <text transform="translate(872.40 257.61) rotate(16.875)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-label" x="0" y="-11">模型与表情</tspan>
+            <tspan class="arc-caption" x="0" y="27">换装 · 热键 · 图层</tspan>
+          </text>
+        </g>
+      </a>
+      <a class="arc-sector" href="/docs/output/" data-index="3" data-angle="50.625" aria-label="直播与出图">
+        <use class="arc-hit" href="#arc-sector-shape-3" aria-hidden="true"/>
+        <g class="arc-tile" style="--lift-x: 6.96px; --lift-y: -5.71px">
+          <path id="arc-sector-shape-3" d="M 1056.48 283.90 A 22 22 0 0 1 1087.57 279.46 A 605 605 0 0 1 1263.02 493.24 A 22 22 0 0 1 1252.60 522.87 L 1146.63 570.05 A 22 22 0 0 1 1117.55 560.05 A 445 445 0 0 0 993.66 409.10 A 22 22 0 0 1 989.53 378.63 Z"/>
+          <text transform="translate(1125.83 426.94) rotate(50.625)" text-anchor="middle" aria-hidden="true">
+            <tspan class="arc-label" x="0" y="-11">直播与出图</tspan>
+            <tspan class="arc-caption" x="0" y="27">OBS · 录屏 · 互动</tspan>
+          </text>
+        </g>
+      </a>
+    </svg>
+
+    <div class="dango-content">
+      <nav class="feature-shortcuts" aria-label="产品特点">
+        <a href="/docs/settings/" data-index="0">轻快省显存</a>
+        <a href="/docs/tracking/" data-index="1">双源面捕</a>
+        <a href="/docs/models/" data-index="2">模型与表情</a>
+        <a href="/docs/output/" data-index="3">直播与出图</a>
+      </nav>
+      <div class="dango-action-panel">
+        <div class="dango-copy">
+          <h1 id="hero-title">让形象，<em>自在动起来。</em></h1>
+          <div class="landing-actions">
+            <a class="home-primary" href="/buy/">购买绘动 <span aria-hidden="true">→</span></a>
+            <a class="home-secondary" href="/docs/quickstart/">快速开始</a>
+          </div>
+          <a class="landing-link" href="#showcase">浏览实机演示 ↓</a>
+          <p class="dango-availability">Windows · 计划在 Steam 发布</p>
+        </div>
+        <section id="feature-popover" class="feature-popover" aria-label="产品特点详情" hidden>
+          <p class="sr-only" aria-live="polite"></p>
+          <button class="feature-close" type="button" aria-label="关闭产品特点详情">×</button>
+          <article data-feature="0" hidden>
+            <h2 class="sr-only" tabindex="-1">轻快省显存</h2>
+            <ul class="feature-points">
+              <li><strong>帧率独立控</strong><span>面捕与渲染分开调，轻松平衡画质与负载</span></li>
+              <li><strong>优化省显存</strong><span>开模型优化可大幅降低显存占用，大模型也轻快</span></li>
+              <li><strong>打开就开播</strong><span>记住上次模型并自动启动面捕，省去重复设置</span></li>
+            </ul>
+            <div class="feature-footer">
+              <a class="landing-link" href="/docs/settings/">看性能与设置说明 →</a>
+            </div>
+          </article>
+          <article data-feature="1" hidden>
+            <h2 class="sr-only" tabindex="-1">双源面捕</h2>
+            <ul class="feature-points">
+              <li><strong>摄像头直连</strong><span>普通摄像头选好就能动，低延迟防抖不晃</span></li>
+              <li><strong>iPhone 无线</strong><span>iPhone 自动发现电脑直连，抓表情更细腻传神</span></li>
+              <li><strong>口型与手感</strong><span>支持麦克风辅助嘴型，平滑曲线换模不重调</span></li>
+            </ul>
+            <div class="feature-footer">
+              <a class="landing-link" href="/docs/tracking/">看面捕连接指南 →</a>
+            </div>
+          </article>
+          <article data-feature="2" hidden>
+            <h2 class="sr-only" tabindex="-1">模型与表情</h2>
+            <ul class="feature-points">
+              <li><strong>多角色快切</strong><span>扫描目录一键导入，多只模型随手切换</span></li>
+              <li><strong>热键切表情</strong><span>常用表情与动作绑快捷键，支持参数级自定义</span></li>
+              <li><strong>图层可微调</strong><span>单独显隐眼镜发卡，也能直接给部件调色</span></li>
+            </ul>
+            <div class="feature-footer">
+              <a class="landing-link" href="/docs/models/">看模型与表情说明 →</a>
+            </div>
+          </article>
+          <article data-feature="3" hidden>
+            <h2 class="sr-only" tabindex="-1">直播与出图</h2>
+            <ul class="feature-points">
+              <li><strong>一键进 OBS</strong><span>支持 Spout2 透明直出，无需绿幕点一下进场景</span></li>
+              <li><strong>录屏与出图</strong><span>直接录透明视频，也支持高清 PNG 与分层 TIFF</span></li>
+              <li><strong>留好互动口</strong><span>提供本机开放接口，方便接礼物与弹幕玩法</span></li>
+            </ul>
+            <div class="feature-footer">
+              <a class="landing-link" href="/docs/output/">看输出与录制说明 →</a>
+              <a class="landing-link" href="/docs/api/">看 API 接入 →</a>
+            </div>
+          </article>
+        </section>
+      </div>
     </div>
-    <div class="intro-art"><img src="/assets/logo.png" width="1280" height="1280" alt="绘动的粉色形象图标"></div>
   </section>
 
-  <section class="features" aria-labelledby="features-title">
-    <div class="features-heading"><p>为你的出镜准备好</p><h2 id="features-title">从形象，到画面。</h2></div>
-    <div class="feature-list">
-      <a href="/docs/models/"><span class="feature-number">01</span><h3>管理模型</h3><p>整理 Live2D 模型、表情和动作，让切换更顺手。</p><span class="feature-link">了解模型管理</span></a>
-      <a href="/docs/tracking/"><span class="feature-number">02</span><h3>连接面捕</h3><p>使用摄像头或兼容的 iPhone 来源，让形象跟随你的表情。</p><span class="feature-link">了解面捕连接</span></a>
-      <a href="/docs/output/"><span class="feature-number">03</span><h3>直播与记录</h3><p>通过 Spout2 接入直播软件，也可以截图或录制视频。</p><span class="feature-link">了解输出方式</span></a>
+  <section id="showcase" class="landing-showcase" aria-labelledby="showcase-title">
+    <div class="showcase-header">
+      <div>
+        <h2 id="showcase-title">实机演示精选</h2>
+        <p class="showcase-lead">切换分类，直接看绘动的真实界面。</p>
+      </div>
+      <div class="showcase-tabs" role="tablist" aria-label="实机演示分类">
+        <button type="button" role="tab" id="sc-tab-0" aria-selected="true" aria-controls="sc-panel-0" data-sc-tab="0">模型与表情</button>
+        <button type="button" role="tab" id="sc-tab-1" aria-selected="false" aria-controls="sc-panel-1" data-sc-tab="1">连接面捕</button>
+        <button type="button" role="tab" id="sc-tab-2" aria-selected="false" aria-controls="sc-panel-2" data-sc-tab="2">手感精调</button>
+        <button type="button" role="tab" id="sc-tab-3" aria-selected="false" aria-controls="sc-panel-3" data-sc-tab="3">直播与设置</button>
+      </div>
+    </div>
+
+    <div class="showcase-stage">
+      <div class="showcase-panel" id="sc-panel-0" role="tabpanel" aria-labelledby="sc-tab-0" data-sc-panel="0">
+        <div class="showcase-info">
+          <h3>角色与表情，随手切换</h3>
+          <p class="showcase-summary">集中管理模型和表情热键，也能单独显隐或调色部件。</p>
+          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
+            <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
+              <strong>表情控制台</strong><span>一键切表情与动作</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
+              <strong>模型库</strong><span>多只角色随时换</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
+              <strong>图层管理</strong><span>单独藏饰品与调色</span>
+            </button>
+          </div>
+          <a class="landing-link showcase-doc" href="/docs/models/">看模型与表情说明 →</a>
+        </div>
+        <div class="showcase-viewport" data-deck-count="3">
+          <div class="screen-deck">
+            <figure class="screen-card" data-shot-card="0" data-pos="active">
+              <img src="/assets/screens/screen-home.png" width="720" height="1092" loading="eager" decoding="async" alt="绘动控制台实机界面：展示当前模型、表情快捷键与动作触发列表。">
+            </figure>
+            <figure class="screen-card" data-shot-card="1" data-pos="next">
+              <img src="/assets/screens/screen-library.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动模型库实机界面：支持导入模型、扫描目录与点击切换不同角色。">
+            </figure>
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
+              <img src="/assets/screens/screen-layers.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动图层管理实机界面：支持点选部件、分组显隐与乘色屏幕色调色。">
+            </figure>
+          </div>
+          <div class="deck-bar">
+            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
+            <span class="deck-caption" aria-live="polite">1 / 3 · 表情控制台</span>
+            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-panel" id="sc-panel-1" role="tabpanel" aria-labelledby="sc-tab-1" data-sc-panel="1" hidden>
+        <div class="showcase-info">
+          <h3>摄像头与 iPhone，连上就动</h3>
+          <p class="showcase-summary">iPhone 可自动发现电脑并开启低延迟防抖，说话也能自然带口型。</p>
+          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
+            <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
+              <strong>面捕连接</strong><span>摄像头与手机快速直连</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
+              <strong>iPhone 端</strong><span>实时查看距离与帧率</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
+              <strong>语音口型</strong><span>麦克风驱动更自然</span>
+            </button>
+          </div>
+          <a class="landing-link showcase-doc" href="/docs/tracking/">看面捕连接指南 →</a>
+        </div>
+        <div class="showcase-viewport" data-deck-count="3">
+          <div class="screen-deck">
+            <figure class="screen-card" data-shot-card="0" data-pos="active">
+              <img src="/assets/screens/screen-mocap-connect.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动面捕连接实机界面：支持普通摄像头与 iPhone ARKit 自动发现连接和低延迟平滑。">
+            </figure>
+            <figure class="screen-card is-phone" data-shot-card="1" data-pos="next">
+              <img src="/assets/screens/screen-ios.png" width="560" height="1140" loading="lazy" decoding="async" alt="iPhone 绘动面捕实拍画面：实时显示人脸位置提示、帧率与面部网格。">
+            </figure>
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
+              <img src="/assets/screens/screen-mocap-voice.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动语音辅助与运动扩展实机界面：支持麦克风嘴型驱动、噪声门与张口比例调节。">
+            </figure>
+          </div>
+          <div class="deck-bar">
+            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
+            <span class="deck-caption" aria-live="polite">1 / 3 · 面捕连接</span>
+            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-panel" id="sc-panel-2" role="tabpanel" aria-labelledby="sc-tab-2" data-sc-panel="2" hidden>
+        <div class="showcase-info">
+          <h3>动作跟手，曲线随手调</h3>
+          <p class="showcase-summary">实时看平滑波形，拖一下响应曲线就能调出顺手手感。</p>
+          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
+            <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
+              <strong>平滑波形</strong><span>实时对比平滑前后</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
+              <strong>响应曲线</strong><span>柔和灵敏拖一下就看</span>
+            </button>
+          </div>
+          <a class="landing-link showcase-doc" href="/docs/binding/">看转换与绑定说明 →</a>
+        </div>
+        <div class="showcase-viewport" data-deck-count="2">
+          <div class="screen-deck">
+            <figure class="screen-card" data-shot-card="0" data-pos="active">
+              <img src="/assets/screens/screen-mocap-convert.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动面捕转换实机界面：展示瞬态平滑双折线波形与各面捕通道实时数值。">
+            </figure>
+            <figure class="screen-card" data-shot-card="1" data-pos="next">
+              <img src="/assets/screens/screen-curve-modal.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动曲线编辑弹窗实机界面：支持线性、柔和、灵敏预设与中点拖动微调。">
+            </figure>
+          </div>
+          <div class="deck-bar">
+            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
+            <span class="deck-caption" aria-live="polite">1 / 2 · 平滑波形</span>
+            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-panel" id="sc-panel-3" role="tabpanel" aria-labelledby="sc-tab-3" data-sc-panel="3" hidden>
+        <div class="showcase-info">
+          <h3>透明进 OBS，省显存还能换色</h3>
+          <p class="showcase-summary">一键推透明画面与出图，开模型优化可大幅降低显存占用。</p>
+          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
+            <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
+              <strong>OBS 与导出</strong><span>透明直出、录屏与分层图</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
+              <strong>性能与物理</strong><span>模型优化省显存，帧率独立控</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
+              <strong>多套配色</strong><span>七种主题色一键切换</span>
+            </button>
+          </div>
+          <a class="landing-link showcase-doc" href="/docs/output/">看输出与设置说明 →</a>
+        </div>
+        <div class="showcase-viewport" data-deck-count="3">
+          <div class="screen-deck">
+            <figure class="screen-card" data-shot-card="0" data-pos="active">
+              <img src="/assets/screens/screen-settings-output.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动设置输出实机界面：支持 Spout2、一键添加到 OBS、PNG 与分层 TIFF 导出及透明视频录制。">
+            </figure>
+            <figure class="screen-card" data-shot-card="1" data-pos="next">
+              <img src="/assets/screens/screen-settings-perf.png" width="720" height="1117" loading="lazy" decoding="async" alt="绘动设置实机界面：展示自动启动面捕、优化模型加载、纹理分辨率与物理帧率强度设置。">
+            </figure>
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
+              <img src="/assets/screens/screen-theme-purple.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动紫色主题实机控制台界面：展示官方多套界面配色切换效果。">
+            </figure>
+          </div>
+          <div class="deck-bar">
+            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
+            <span class="deck-caption" aria-live="polite">1 / 3 · OBS 与导出</span>
+            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="start" aria-labelledby="start-title"><div><h2 id="start-title">准备好开始了吗？</h2><p>从加载模型开始，一步步准备你的形象。</p></div><a class="home-primary" href="/docs/quickstart/">查看快速开始</a></section>
-  <div class="home-themes"><span>网站配色</span><fieldset aria-label="网站配色"><legend class="sr-only">网站配色</legend><label data-color="pink"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
+  <section id="purchase" class="landing-purchase" aria-labelledby="purchase-title">
+    <div class="purchase-main">
+      <p class="buy-status"><span class="buy-dot" aria-hidden="true"></span>Windows 版 · 计划在 Steam 发布</p>
+      <h2 id="purchase-title">准备好让你的形象动起来了吗？</h2>
+      <p class="purchase-description">目前官网购买暂未开放，你可以先去购买页查看发布状态，或翻翻快速开始提前了解上手流程。</p>
+      <ul class="purchase-capabilities" aria-label="支持的平台与功能">
+        <li>Windows</li><li>Live2D 模型</li><li>摄像头 / iPhone</li><li>Spout2 / OBS</li>
+      </ul>
+    </div>
+    <div class="purchase-actions">
+      <a class="home-primary" href="/buy/">查看购买页 <span aria-hidden="true">→</span></a>
+      <a class="home-secondary" href="/docs/quickstart/">快速开始</a>
+      <a class="landing-link" href="/docs/">浏览完整说明书 →</a>
+    </div>
+  </section>
+  <div class="home-themes"><span aria-hidden="true">网站配色</span><fieldset><legend class="sr-only">网站配色</legend><label data-color="pink" title="樱花粉"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple" title="浅紫"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue" title="晴空蓝"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green" title="薄荷绿"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
 </main>
