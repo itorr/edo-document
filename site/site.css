@@ -246,7 +246,8 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
   margin-top: 10px;
 }
 .feature-popover .landing-link { padding: 4px 2px; font-weight: 500; }
@@ -1104,7 +1105,7 @@ footer{max-width:1160px;margin:0 auto;padding:40px 24px;display:flex;align-items
 @media (prefers-reduced-motion: reduce) {
   .arc-tile, .arc-tile path, .arc-tile text,
   .showcase-tabs button, .shot-btn, .screen-card, .deck-nav,
-  .buddy-sparkle { transition: none; animation: none; }
+  .buddy-sparkle, .buy-buddy.is-eager .buddy-sparkle { transition: none; animation: none; }
   .buddy-pop { animation: none; }
   .arc-tile { transform: none; }
 }

@@ -1049,8 +1049,11 @@ function setupBuyBuddies(buySheet) {
   }
  }
 
+ let anyVisible = true;
+ const visibleNodes = new Set(nodes);
+
  function syncAnimation() {
-  if (motion.matches || document.hidden) {
+  if (motion.matches || document.hidden || !anyVisible) {
    if (frame) cancelAnimationFrame(frame);
    frame = 0;
    lastFrame = null;
@@ -1102,6 +1105,17 @@ function setupBuyBuddies(buySheet) {
  });
  document.addEventListener('visibilitychange', syncAnimation);
  motion.addEventListener('change', syncAnimation);
+ if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+    if (entry.isIntersecting) visibleNodes.add(entry.target);
+    else visibleNodes.delete(entry.target);
+   }
+   anyVisible = visibleNodes.size > 0;
+   syncAnimation();
+  });
+  for (const node of nodes) observer.observe(node);
+ }
 
  buySheet.addEventListener('focusin', event => {
   const target = event.target.closest('input, button');
