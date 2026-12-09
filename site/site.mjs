@@ -585,47 +585,46 @@ function setupShowcase(section) {
 const buyRoot = document.querySelector('[data-buy-root]');
 if (buyRoot) setupBuyPage(buyRoot);
 
-function buildBuyBuddyPath({centerX, baseTopY, halfW, groundY, leanX, liftY, squash, jiggle}) {
- const airborne = clamp(-liftY / 32, 0, 1);
- const apexX = centerX + leanX * 1.15 + jiggle * 9;
- const apexY = baseTopY + liftY + squash * 28;
- const topSpread = halfW * 0.58 + squash * 15;
- const apexSlope = (leanX * 0.12) / Math.max(topSpread, 1);
- const bottomY = groundY + liftY;
+function buildBuyBuddyPath({baseTopY, halfW, reach, leanX, squash, jiggle}) {
+ // 圆滚滚胖大福局部轮廓：顶部浑圆饱满，下部延展藏于屏幕边缘外
+ const stretch = clamp(reach / 86, -0.45, 0.78);
+ const apexX = leanX * 1.15 + jiggle * 16;
+ const apexY = baseTopY - reach + squash * 46;
+ const topSpread = halfW * 0.62 * (1 - stretch * 0.08) + squash * 24;
+ const apexSlope = (leanX * 0.09) / Math.max(topSpread, 1);
+ const baseY = 264;
 
  function side(dir) {
-  const load = (leanX / 28) * dir;
+  const load = (leanX / 36) * dir;
   const extraLoad = Math.max(0, load);
   const relief = Math.min(0, load);
   const wobble = jiggle * dir;
-  const bulge = squash * 21 + extraLoad * 8 + relief * 4 + wobble * 8;
-  const cheekX = centerX + leanX * 0.44 + dir * (halfW + bulge);
-  const cheekY = clamp(baseTopY + (groundY - baseTopY) * 0.62 + liftY + squash * 16 + load * 5, baseTopY + 56 + liftY, bottomY - 26);
-  const footSpan = halfW * (0.7 + squash * 0.16 - airborne * 0.08) + extraLoad * 6 + relief * 3;
-  const footX = centerX + leanX * 0.14 + dir * footSpan;
-  const cheekToBottom = Math.max(18, bottomY - cheekY);
-  const topOffset = dir * topSpread + leanX * 0.18;
+  const bulge = squash * 38 - stretch * 14 + extraLoad * 12 + relief * 5 + wobble * 13;
+  const cheekX = leanX * 0.42 + dir * (halfW + bulge);
+  const cheekY = clamp(24 - reach * 0.56 + squash * 24 + load * 8, -32, 76);
+  const rootX = dir * (halfW * 0.68 + squash * 16);
+  const topOffset = dir * topSpread + leanX * 0.2;
   return {
-   cheekX, cheekY, footX,
+   cheekX, cheekY, rootX,
    topX: apexX + topOffset,
    topY: apexY + topOffset * apexSlope,
-   shoulderY: baseTopY + (groundY - baseTopY) * 0.27 + liftY + squash * 14 + load * 4,
-   lowerHandleY: cheekY + cheekToBottom * 0.68,
-   footHandleX: footX + dir * (cheekToBottom * 0.44 + squash * 6),
+   shoulderY: baseTopY * 0.52 - reach * 0.72 + squash * 26 + load * 6,
+   lowerCtrlY: cheekY + (baseY - cheekY) * 0.48,
+   rootCtrlX: cheekX * 0.84,
+   rootCtrlY: baseY - 34,
   };
  }
 
  const r = side(1);
  const l = side(-1);
- const bottomDip = airborne * 7.5 + squash * 1.5;
- const bottomMidX = centerX + leanX * 0.12;
- const d = `M ${apexX.toFixed(2)} ${apexY.toFixed(2)}
-  C ${r.topX.toFixed(2)} ${r.topY.toFixed(2)} ${r.cheekX.toFixed(2)} ${r.shoulderY.toFixed(2)} ${r.cheekX.toFixed(2)} ${r.cheekY.toFixed(2)}
-  C ${r.cheekX.toFixed(2)} ${r.lowerHandleY.toFixed(2)} ${r.footHandleX.toFixed(2)} ${bottomY.toFixed(2)} ${r.footX.toFixed(2)} ${bottomY.toFixed(2)}
-  Q ${bottomMidX.toFixed(2)} ${(bottomY + bottomDip).toFixed(2)} ${l.footX.toFixed(2)} ${bottomY.toFixed(2)}
-  C ${l.footHandleX.toFixed(2)} ${bottomY.toFixed(2)} ${l.cheekX.toFixed(2)} ${l.lowerHandleY.toFixed(2)} ${l.cheekX.toFixed(2)} ${l.cheekY.toFixed(2)}
-  C ${l.cheekX.toFixed(2)} ${l.shoulderY.toFixed(2)} ${l.topX.toFixed(2)} ${l.topY.toFixed(2)} ${apexX.toFixed(2)} ${apexY.toFixed(2)} Z`;
- return {d, apexX, apexY, bottomWidth: Math.abs(r.cheekX - l.cheekX)};
+ const d = `M ${apexX.toFixed(1)} ${apexY.toFixed(1)}
+  C ${r.topX.toFixed(1)} ${r.topY.toFixed(1)} ${r.cheekX.toFixed(1)} ${r.shoulderY.toFixed(1)} ${r.cheekX.toFixed(1)} ${r.cheekY.toFixed(1)}
+  C ${r.cheekX.toFixed(1)} ${r.lowerCtrlY.toFixed(1)} ${r.rootCtrlX.toFixed(1)} ${r.rootCtrlY.toFixed(1)} ${r.rootX.toFixed(1)} ${baseY.toFixed(1)}
+  L ${l.rootX.toFixed(1)} ${baseY.toFixed(1)}
+  C ${l.rootCtrlX.toFixed(1)} ${l.rootCtrlY.toFixed(1)} ${l.cheekX.toFixed(1)} ${l.lowerCtrlY.toFixed(1)} ${l.cheekX.toFixed(1)} ${l.cheekY.toFixed(1)}
+  C ${l.cheekX.toFixed(1)} ${l.shoulderY.toFixed(1)} ${l.topX.toFixed(1)} ${l.topY.toFixed(1)} ${apexX.toFixed(1)} ${apexY.toFixed(1)} Z`;
+
+ return {d, apexX, apexY};
 }
 
 function setupBuyBuddies(buySheet) {
@@ -653,33 +652,29 @@ function setupBuyBuddies(buySheet) {
  const configs = {
   left: {
    inward: 1,
-   centerX: 164,
-   baseTopY: 114,
-   halfW: 96,
-   groundY: 268,
-   glossX: 132,
-   glossY: 146,
-   glossRot: -18,
-   facePivotX: 170,
-   facePivotY: 188,
-   breathSpeed: 2.15,
+   pivotX: 72,
+   pivotY: 268,
+   baseAngle: 44,
+   baseTopY: -178,
+   halfW: 194,
+   glossX: -54,
+   glossY: -114,
+   glossRot: -22,
+   breathSpeed: 2.0,
    breathPhase: 0,
-   baseLean: 13.5,
   },
   right: {
    inward: -1,
-   centerX: 156,
-   baseTopY: 124,
-   halfW: 100,
-   groundY: 268,
-   glossX: 188,
-   glossY: 154,
-   glossRot: 17,
-   facePivotX: 150,
-   facePivotY: 193,
-   breathSpeed: 1.78,
-   breathPhase: 1.7,
-   baseLean: -14.5,
+   pivotX: 388,
+   pivotY: 274,
+   baseAngle: -44,
+   baseTopY: -170,
+   halfW: 200,
+   glossX: 56,
+   glossY: -106,
+   glossRot: 22,
+   breathSpeed: 1.7,
+   breathPhase: 1.85,
   },
  };
 
@@ -687,7 +682,7 @@ function setupBuyBuddies(buySheet) {
  let lastFrame = null;
  let frame = 0;
  let eager = false;
- let nextEagerPop = 0.6;
+ let nextEagerPop = 0.45;
  let pointerPos = null;
  let pointerUntil = 0;
  let focusTargetEl = null;
@@ -697,8 +692,8 @@ function setupBuyBuddies(buySheet) {
   const side = el.dataset.buyBuddy === 'right' ? 'right' : 'left';
   const cfg = configs[side];
   const svg = el.querySelector('.buy-buddy-svg');
+  const pivot = el.querySelector('.buddy-pivot');
   const shape = el.querySelector('.buddy-shape');
-  const shadow = el.querySelector('.buddy-shadow');
   const gloss = el.querySelector('.buddy-gloss');
   const face = el.querySelector('.buddy-face');
   const eyesOpen = el.querySelector('.buddy-eyes-open');
@@ -708,17 +703,17 @@ function setupBuyBuddies(buySheet) {
   const eyes = [...el.querySelectorAll('.buddy-eye')].map(eye => [eye, eye.querySelector('.buddy-glint')]);
 
   return {
-   side, el, cfg, svg, shape, shadow, gloss, face, eyesOpen, eyesHappy, mouth, pops, eyes,
-   eyeX: spring(165, 16, cfg.inward * 0.55),
-   eyeY: spring(165, 16, 0.04),
-   leanX: spring(56, 6.8, cfg.baseLean),
-   tilt: spring(72, 8.2, cfg.inward * 5.2),
-   squash: spring(135, 7.6, 0),
-   jiggle: spring(155, 6.2, 0),
-   jumpY: 0,
-   jumpV: 0,
-   pendingHop: null,
+   side, el, cfg, svg, pivot, shape, gloss, face, eyesOpen, eyesHappy, mouth, pops, eyes,
+   eyeX: spring(165, 16, cfg.inward * 0.35),
+   eyeY: spring(165, 16, -0.15),
+   reach: spring(94, 6.2, 0),
+   leanX: spring(74, 6.0, 0),
+   pivotTilt: spring(78, 7.2, 0),
+   squash: spring(130, 7.0, 0),
+   jiggle: spring(165, 5.2, 0),
+   pendingBounce: null,
    queuedBounces: 0,
+   nextQueueAt: -1,
    press: null,
    combo: 0,
    lastPokeAt: -10,
@@ -728,7 +723,8 @@ function setupBuyBuddies(buySheet) {
    blinkAt: -10,
    doubleBlink: false,
    nextBlink: random(1.2, 3.6),
-   nextIdle: random(1.8, 3.8),
+   nextIdle: random(1.6, 3.4),
+   idleReach: 0,
    idleLean: 0,
    idleTilt: 0,
    idleEyeY: 0,
@@ -738,36 +734,36 @@ function setupBuyBuddies(buySheet) {
  function spawnPop(buddy, count = 2, kindBias = '') {
   if (motion.matches || !buddy.pops) return;
   for (let i = 0; i < count; i++) {
-   const isHeart = kindBias === 'heart' || (kindBias !== 'star' && Math.random() < 0.56);
+   const isHeart = kindBias === 'heart' || (kindBias !== 'star' && Math.random() < 0.58);
    const g = document.createElementNS(svgNS, 'g');
-   const x = buddy.cfg.centerX + buddy.cfg.inward * random(6, 54) + random(-24, 24);
-   const y = buddy.cfg.baseTopY + buddy.jumpY + random(-14, 14);
+   const x = random(-76, 76);
+   const y = buddy.cfg.baseTopY - buddy.reach.value + random(-24, 16);
    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
    const path = document.createElementNS(svgNS, 'path');
    path.classList.add('buddy-pop', isHeart ? 'buddy-pop-heart' : (Math.random() < 0.5 ? 'buddy-pop-star' : 'buddy-pop-spark'));
    if (isHeart) {
-    path.setAttribute('d', 'M 0 5 C -2 1 -9 -1 -9 -6 A 4.8 4.8 0 0 1 0 -8.2 A 4.8 4.8 0 0 1 9 -6 C 9 -1 2 1 0 5 Z');
+    path.setAttribute('d', 'M 0 7 C -2.8 1.4 -12 -1.4 -12 -8 A 6.4 6.4 0 0 1 0 -10.8 A 6.4 6.4 0 0 1 12 -8 C 12 -1.4 2.8 1.4 0 7 Z');
    } else {
-    path.setAttribute('d', 'M 0 -9 L 2.2 -2.4 L 8.8 0 L 2.2 2.4 L 0 9 L -2.2 2.4 L -8.8 0 L -2.2 -2.4 Z');
+    path.setAttribute('d', 'M 0 -12 L 2.9 -3.2 L 11.8 0 L 2.9 3.2 L 0 12 L -2.9 3.2 L -11.8 0 L -2.9 -3.2 Z');
    }
-   path.style.setProperty('--pop-dx', `${(buddy.cfg.inward * random(8, 34) + random(-18, 18)).toFixed(1)}px`);
-   path.style.setProperty('--pop-dy', `${random(-78, -48).toFixed(1)}px`);
-   path.style.setProperty('--pop-dur', `${Math.round(random(680, 920))}ms`);
-   path.style.setProperty('--pop-rot0', `${Math.round(random(-22, 12))}deg`);
-   path.style.setProperty('--pop-rot1', `${Math.round(random(-12, 16))}deg`);
-   path.style.setProperty('--pop-rot2', `${Math.round(random(-20, 26))}deg`);
+   path.style.setProperty('--pop-dx', `${random(-38, 38).toFixed(1)}px`);
+   path.style.setProperty('--pop-dy', `${random(-96, -56).toFixed(1)}px`);
+   path.style.setProperty('--pop-dur', `${Math.round(random(700, 960))}ms`);
+   path.style.setProperty('--pop-rot0', `${Math.round(random(-22, 14))}deg`);
+   path.style.setProperty('--pop-rot1', `${Math.round(random(-14, 18))}deg`);
+   path.style.setProperty('--pop-rot2', `${Math.round(random(-22, 26))}deg`);
    g.append(path);
    buddy.pops.append(g);
-   window.setTimeout(() => g.remove(), 980);
+   window.setTimeout(() => g.remove(), 1020);
   }
  }
 
- function triggerBounce(buddy, strength = 1, {happy = 0.85, pops = 2, delay = 0.06, jiggleKick = 0} = {}) {
+ function triggerBounce(buddy, strength = 1, {happy = 0.9, pops = 2, delay = 0.03, sideKick = 0} = {}) {
   if (motion.matches) return;
-  buddy.pendingHop = {
+  buddy.pendingBounce = {
    at: elapsed + delay,
-   strength: clamp(strength, 0.25, 1.35),
-   jiggleKick: jiggleKick || (Math.random() < 0.5 ? -1 : 1) * (0.45 + strength * 0.45),
+   strength: clamp(strength, 0.25, 1.4),
+   sideKick: sideKick || (Math.random() < 0.5 ? -1 : 1) * (0.65 + strength * 0.55),
   };
   if (happy > 0) buddy.happyUntil = Math.max(buddy.happyUntil, elapsed + happy);
   if (pops > 0) spawnPop(buddy, pops);
@@ -778,40 +774,50 @@ function setupBuyBuddies(buySheet) {
   if (elapsed - buddy.lastPokeAt < 2.2) buddy.combo = Math.min(buddy.combo + 1, 5);
   else buddy.combo = 1;
   buddy.lastPokeAt = elapsed;
-  const power = Math.min(0.88 + buddy.combo * 0.11, 1.28);
+  const power = Math.min(0.95 + buddy.combo * 0.12, 1.38);
   buddy.queuedBounces = buddy.combo >= 2 ? 1 : 0;
+  buddy.nextQueueAt = elapsed + 0.34;
   triggerBounce(buddy, power, {
-   happy: 1.05 + buddy.combo * 0.14,
-   pops: buddy.combo >= 2 ? 4 : 3,
-   delay: 0.04,
-   jiggleKick: (bias || buddy.cfg.inward * 0.4) * 1.35,
+   happy: 1.15 + buddy.combo * 0.14,
+   pops: buddy.combo >= 2 ? 5 : 4,
+   delay: 0.02,
+   sideKick: (bias || buddy.cfg.inward * 0.7) * 1.4,
   });
-  // 让另一只团子扭头好奇看过来并跟着开心蹦一下
   for (const other of buddies) {
    if (other === buddy) continue;
-   other.peerLookUntil = elapsed + 1.35;
-   triggerBounce(other, 0.42 + (buddy.combo >= 3 ? 0.35 : 0), {
-    happy: buddy.combo >= 3 ? 0.9 : 0.45,
-    pops: buddy.combo >= 3 ? 2 : 1,
-    delay: 0.14,
+   other.peerLookUntil = elapsed + 1.4;
+   triggerBounce(other, 0.48 + (buddy.combo >= 3 ? 0.38 : 0), {
+    happy: buddy.combo >= 3 ? 0.95 : 0.45,
+    pops: buddy.combo >= 3 ? 3 : 1,
+    delay: 0.13,
    });
   }
  }
 
  function gazeFromClientPoint(buddy, clientX, clientY) {
   const rect = buddy.svg.getBoundingClientRect();
-  if (!rect.width || !rect.height) return {x: buddy.cfg.inward * 0.55, y: 0};
-  const cx = rect.left + rect.width * 0.5;
-  const cy = rect.top + rect.height * 0.58;
-  const dx = (clientX - cx) / 260;
-  const dy = (clientY - cy) / 240;
-  return {x: clamp(dx, -0.95, 0.95), y: clamp(dy, -0.75, 0.72)};
+  if (!rect.width || !rect.height) return {x: buddy.cfg.inward * 0.3, y: -0.2};
+  // 计算脸部中心在视口中的大致坐标，再逆旋转到团子局部面部坐标系
+  const rad = (buddy.cfg.baseAngle + buddy.pivotTilt.value) * Math.PI / 180;
+  const localFaceY = -36 - buddy.reach.value * 0.8;
+  const faceSvgX = buddy.cfg.pivotX - localFaceY * Math.sin(rad);
+  const faceSvgY = buddy.cfg.pivotY + localFaceY * Math.cos(rad);
+  const cx = rect.left + (faceSvgX / 460) * rect.width;
+  const cy = rect.top + (faceSvgY / 460) * rect.height;
+  const wx = (clientX - cx) / 340;
+  const wy = (clientY - cy) / 300;
+  const cos = Math.cos(-rad);
+  const sin = Math.sin(-rad);
+  return {
+   x: clamp(wx * cos - wy * sin, -0.95, 0.95),
+   y: clamp(wx * sin + wy * cos, -0.82, 0.78),
+  };
  }
 
  function resolveGaze(buddy, now) {
   const {inward} = buddy.cfg;
   if (elapsed < buddy.peerLookUntil) {
-   return {x: inward * 0.92, y: -0.05};
+   return {x: inward * 0.65, y: -0.58};
   }
   if (focusTargetEl && now < focusUntil && document.body.contains(focusTargetEl)) {
    const r = focusTargetEl.getBoundingClientRect();
@@ -819,73 +825,64 @@ function setupBuyBuddies(buySheet) {
   }
   if (pointerPos && now < pointerUntil) {
    const g = gazeFromClientPoint(buddy, pointerPos.x, pointerPos.y);
-   return {
-    x: clamp(g.x * 0.78 + inward * 0.22, -0.92, 0.92),
-    y: clamp(g.y * 0.72, -0.65, 0.62),
-   };
+   return {x: clamp(g.x * 0.82, -0.9, 0.9), y: clamp(g.y * 0.78, -0.78, 0.7)};
   }
-  // 默认温柔地朝中间购买卡片方向看
   const sheetRect = buySheet.getBoundingClientRect();
   if (sheetRect.width && sheetRect.height) {
-   const targetY = buddy.side === 'left' ? sheetRect.top + sheetRect.height * 0.36 : sheetRect.top + sheetRect.height * 0.68;
+   const targetY = buddy.side === 'left' ? sheetRect.top + sheetRect.height * 0.34 : sheetRect.top + sheetRect.height * 0.72;
    const g = gazeFromClientPoint(buddy, sheetRect.left + sheetRect.width * 0.5, targetY);
    return {
-    x: clamp(g.x * 0.72 + inward * 0.25, -0.88, 0.88),
-    y: clamp(g.y * 0.55 + buddy.idleEyeY, -0.52, 0.55),
+    x: clamp(g.x * 0.72, -0.85, 0.85),
+    y: clamp(g.y * 0.62 + buddy.idleEyeY, -0.7, 0.55),
    };
   }
-  return {x: inward * 0.6, y: buddy.idleEyeY};
+  return {x: inward * 0.35, y: -0.25 + buddy.idleEyeY};
  }
 
  function paintBuddy(buddy, blink, blush, happyMode) {
   const {cfg} = buddy;
-  const leanX = clamp(buddy.leanX.value, -26, 26);
-  const squash = clamp(buddy.squash.value, -0.26, 0.38);
-  const jiggle = clamp(buddy.jiggle.value, -1.2, 1.2);
-  const liftY = clamp(buddy.jumpY, -68, 4);
-  const {d, apexX, apexY, bottomWidth} = buildBuyBuddyPath({
-   centerX: cfg.centerX,
+  const reach = clamp(buddy.reach.value, -54, 72);
+  const leanX = clamp(buddy.leanX.value, -32, 32);
+  const squash = clamp(buddy.squash.value, -0.32, 0.44);
+  const jiggle = clamp(buddy.jiggle.value, -1.35, 1.35);
+  const angle = cfg.baseAngle + clamp(buddy.pivotTilt.value, -14, 14);
+
+  buddy.pivot.setAttribute('transform', `translate(${cfg.pivotX} ${cfg.pivotY}) rotate(${angle.toFixed(2)})`);
+
+  const geom = buildBuyBuddyPath({
    baseTopY: cfg.baseTopY,
    halfW: cfg.halfW,
-   groundY: cfg.groundY,
+   reach,
    leanX,
-   liftY,
    squash,
    jiggle,
   });
+  buddy.shape.setAttribute('d', geom.d);
 
-  buddy.shape.setAttribute('d', d);
+  const glossDx = geom.apexX * 0.68;
+  const glossDy = (geom.apexY - cfg.baseTopY) * 0.76;
+  buddy.gloss.setAttribute('transform', `translate(${glossDx.toFixed(1)} ${glossDy.toFixed(1)}) rotate(${(cfg.glossRot + leanX * 0.25 + jiggle * 3.5).toFixed(1)} ${cfg.glossX} ${cfg.glossY})`);
 
-  const airborne = clamp(-liftY / 56, 0, 1);
-  buddy.shadow.setAttribute('cx', (cfg.centerX + leanX * 0.24).toFixed(1));
-  buddy.shadow.setAttribute('rx', clamp(bottomWidth * 0.52 * (1 - airborne * 0.34), 46, 114).toFixed(1));
-  buddy.shadow.setAttribute('ry', clamp(14.5 * (1 - airborne * 0.44) + squash * 4, 6.5, 19).toFixed(1));
-  buddy.shadow.setAttribute('opacity', clamp(0.95 - airborne * 0.56 + squash * 0.2, 0.24, 1).toFixed(2));
-
-  const glossDx = (apexX - cfg.centerX) * 0.72;
-  const glossDy = (apexY - cfg.baseTopY) * 0.78;
-  buddy.gloss.setAttribute('transform', `translate(${glossDx.toFixed(2)} ${glossDy.toFixed(2)}) rotate(${(cfg.glossRot + leanX * 0.22).toFixed(1)} ${cfg.glossX} ${cfg.glossY})`);
-
-  const faceDx = leanX * 0.72 + buddy.eyeX.value * 9.5 + jiggle * 4.5;
-  const faceDy = liftY * 0.96 + squash * 16 + buddy.eyeY.value * 6.5;
-  const tiltDeg = clamp(buddy.tilt.value + jiggle * 3.8, -16, 16);
-  buddy.face.setAttribute('transform', `translate(${faceDx.toFixed(2)} ${faceDy.toFixed(2)}) rotate(${tiltDeg.toFixed(2)} ${cfg.facePivotX} ${cfg.facePivotY})`);
+  const faceDx = leanX * 0.78 + buddy.eyeX.value * 14 + jiggle * 9;
+  const faceDy = -reach * 0.84 + squash * 34 + buddy.eyeY.value * 10;
+  const faceTilt = clamp(leanX * 0.24 + jiggle * 4.5, -16, 16);
+  buddy.face.setAttribute('transform', `translate(${faceDx.toFixed(2)} ${faceDy.toFixed(2)}) rotate(${faceTilt.toFixed(2)} 0 -24)`);
   buddy.face.style.setProperty('--cheek-scale', (1 + blush * 0.24).toFixed(3));
   buddy.face.style.setProperty('--cheek-opacity', clamp(0.84 + blush * 0.16, 0.75, 1).toFixed(2));
 
   buddy.eyesOpen.setAttribute('opacity', happyMode ? '0' : '1');
   buddy.eyesHappy.setAttribute('opacity', happyMode ? '1' : '0');
-  const mouthOpacity = happyMode ? 0.92 : (eager ? 0.62 : 0);
+  const mouthOpacity = happyMode ? 0.94 : (eager ? 0.76 : 0);
   buddy.mouth.setAttribute('opacity', mouthOpacity.toFixed(2));
 
   if (!happyMode) {
-   const eyeScaleY = (1 + (eager ? 0.08 : 0)) * (1 - blink * 0.94);
+   const eyeScaleY = (1 + (eager ? 0.09 : 0)) * (1 - blink * 0.94);
    const glintOpacity = blink > 0.6 ? clamp(1 - (blink - 0.6) / 0.25, 0, 1) : 1;
    for (const [idx, [eye, glint]] of buddy.eyes.entries()) {
     const persp = idx === 0 ? 1 : -1;
     const scaleX = 1 + buddy.eyeX.value * persp * 0.08;
-    eye.setAttribute('transform', `translate(${(buddy.eyeX.value * 8.5).toFixed(2)} ${(buddy.eyeY.value * 5.8).toFixed(2)}) scale(${scaleX.toFixed(3)} ${eyeScaleY.toFixed(3)})`);
-    glint.setAttribute('transform', `translate(${(buddy.eyeX.value * 3.2).toFixed(2)} ${(buddy.eyeY.value * 2.4).toFixed(2)})`);
+    eye.setAttribute('transform', `translate(${(buddy.eyeX.value * 12).toFixed(2)} ${(buddy.eyeY.value * 9.5).toFixed(2)}) scale(${scaleX.toFixed(3)} ${eyeScaleY.toFixed(3)})`);
+    glint.setAttribute('transform', `translate(${(buddy.eyeX.value * 4.6).toFixed(2)} ${(buddy.eyeY.value * 3.5).toFixed(2)})`);
     glint.setAttribute('opacity', glintOpacity.toFixed(2));
    }
   }
@@ -899,78 +896,76 @@ function setupBuyBuddies(buySheet) {
   for (let i = 0; i < steps; i++) {
    const t = elapsed - seconds + (i + 1) * dt;
 
-   if (buddy.pendingHop && t >= buddy.pendingHop.at && !buddy.press) {
-    const s = buddy.pendingHop.strength;
-    buddy.jumpV = -(235 + s * 175);
-    buddy.squash.velocity -= 3.6 + s * 3.2;
-    buddy.jiggle.velocity += buddy.pendingHop.jiggleKick * 4.5;
-    buddy.pendingHop = null;
+   if (buddy.pendingBounce && t >= buddy.pendingBounce.at && !buddy.press) {
+    const s = buddy.pendingBounce.strength;
+    buddy.reach.velocity += 520 + s * 420;
+    buddy.squash.velocity -= 4.0 + s * 3.2;
+    buddy.jiggle.velocity += buddy.pendingBounce.sideKick * (5.2 + s * 3.0);
+    buddy.pivotTilt.velocity += cfg.inward * (42 + s * 34);
+    buddy.pendingBounce = null;
    }
 
-   // 腾空重力与落地 duang~ 回弹
-   if (buddy.jumpY < 0 || buddy.jumpV < 0) {
-    buddy.jumpV += 1480 * dt;
-    buddy.jumpY += buddy.jumpV * dt;
-    if (buddy.jumpY >= 0) {
-     const impact = clamp(buddy.jumpV / 340, 0.2, 1.35);
-     buddy.jumpY = 0;
-     buddy.jumpV = 0;
-     buddy.squash.velocity += 2.6 + impact * 4.8;
-     buddy.jiggle.velocity += (cfg.inward * 1.4 + (Math.random() - 0.5) * 2.2) * impact * 3.4;
-     if (buddy.queuedBounces > 0) {
-      buddy.queuedBounces--;
-      buddy.pendingHop = {at: t + 0.06, strength: 0.62, jiggleKick: -cfg.inward * 0.8};
-     }
-    }
+   if (buddy.queuedBounces > 0 && t >= buddy.nextQueueAt && !buddy.press) {
+    buddy.queuedBounces--;
+    buddy.nextQueueAt = t + 0.34;
+    buddy.reach.velocity += 460;
+    buddy.squash.velocity -= 3.8;
+    buddy.jiggle.velocity -= cfg.inward * 6.4;
    }
 
-   const eagerWave = eager ? Math.sin(t * 7.2 + cfg.breathPhase) : 0;
    const breath = Math.sin(t * cfg.breathSpeed + cfg.breathPhase);
-   const breath2 = Math.sin(t * (cfg.breathSpeed * 1.85) + cfg.breathPhase + 0.9);
-   const confusedTilt = elapsed < buddy.confusedUntil ? -cfg.inward * 10.5 : 0;
-   const pressCompression = buddy.press ? 1 : (buddy.pendingHop ? 0.58 * buddy.pendingHop.strength : 0);
+   const breath2 = Math.sin(t * (cfg.breathSpeed * 1.78) + cfg.breathPhase + 0.8);
+   const eagerWave = eager ? Math.sin(t * 7.8 + cfg.breathPhase) : 0;
+   const confusedTilt = elapsed < buddy.confusedUntil ? -cfg.inward * 9.5 : 0;
+   const pressCompression = buddy.press ? 1 : 0;
+   const eagerReach = eager ? 32 + Math.sin(t * 6.4 + cfg.breathPhase) * 9 : 0;
 
    stepSpring(buddy.eyeX, gaze.x, dt);
    stepSpring(buddy.eyeY, gaze.y, dt);
 
-   const targetLean = cfg.baseLean + gaze.x * 7.5 + buddy.idleLean + (buddy.press?.bias ?? 0) * 10 + eagerWave * 4.8;
-   const leanAcc = stepSpring(buddy.leanX, targetLean, dt);
-   const targetTilt = cfg.inward * 4.2 + gaze.x * 4.8 + buddy.idleTilt + confusedTilt + eagerWave * 3.6 + (buddy.press?.bias ?? 0) * 6;
-   stepSpring(buddy.tilt, targetTilt, dt);
+   const targetReach = (buddy.press ? -38 : eagerReach) + buddy.idleReach + breath * 8.5 + breath2 * 2.5 - gaze.y * 8;
+   const reachAcc = stepSpring(buddy.reach, clamp(targetReach, -50, 66), dt);
 
-   const airStretch = buddy.jumpY < -2 ? clamp(-0.14 - Math.abs(buddy.jumpV) * 0.00028, -0.24, -0.04) : 0;
-   const targetSquash = pressCompression * 0.3 + airStretch + breath * 0.032 + breath2 * 0.012 + (eager ? Math.abs(eagerWave) * 0.045 : 0);
-   stepSpring(buddy.squash, clamp(targetSquash, -0.25, 0.36), dt);
-   stepSpring(buddy.jiggle, clamp(-leanAcc / 1400, -1, 1), dt);
+   const targetLean = (buddy.press ? buddy.press.bias * 18 : 0) + buddy.idleLean + gaze.x * 16 + eagerWave * 8.5;
+   const leanAcc = stepSpring(buddy.leanX, clamp(targetLean, -28, 28), dt);
+
+   const targetTilt = buddy.idleTilt + confusedTilt + eagerWave * 3.2 + (eager ? cfg.inward * 4.5 : 0) + (buddy.press ? -cfg.inward * 4.5 : 0);
+   stepSpring(buddy.pivotTilt, targetTilt, dt);
+
+   const targetSquash = pressCompression * 0.36 - (buddy.reach.value * 0.0036) + breath * 0.026 + (eager ? Math.abs(eagerWave) * 0.045 : 0);
+   stepSpring(buddy.squash, clamp(targetSquash, -0.28, 0.42), dt);
+   stepSpring(buddy.jiggle, clamp(-leanAcc / 2100 - reachAcc / 5400, -1.25, 1.25), dt);
   }
 
-  // 自然待机动作：偶尔歪头凑近看卡片，或自己开心地小蹦一下
   if (elapsed >= buddy.nextIdle && !buddy.press) {
    const roll = Math.random();
    if (eager && roll < 0.65) {
-    triggerBounce(buddy, 0.42, {happy: 0, pops: 1, delay: 0.02});
-   } else if (roll < 0.34) {
-    buddy.idleLean = cfg.inward * random(4, 9);
-    buddy.idleTilt = cfg.inward * random(2, 5.5);
-    buddy.idleEyeY = random(-0.16, 0.14);
-   } else if (roll < 0.58) {
-    buddy.idleLean = random(-4, 4);
-    buddy.idleTilt = random(-5, 5);
-    buddy.idleEyeY = random(-0.08, 0.1);
-   } else if (roll < 0.78) {
-    triggerBounce(buddy, random(0.32, 0.52), {happy: 0.5, pops: Math.random() < 0.45 ? 1 : 0, delay: 0.05});
+    triggerBounce(buddy, 0.48, {happy: 0, pops: 1, delay: 0.02});
+   } else if (roll < 0.35) {
+    buddy.idleReach = random(14, 30);
+    buddy.idleLean = random(-12, 12);
+    buddy.idleTilt = cfg.inward * random(2, 6);
+    buddy.idleEyeY = random(-0.2, 0.14);
+   } else if (roll < 0.6) {
+    buddy.idleReach = random(-16, 4);
+    buddy.idleLean = random(-14, 14);
+    buddy.idleTilt = random(-6, 6);
+    buddy.idleEyeY = random(-0.12, 0.14);
+   } else if (roll < 0.8) {
+    triggerBounce(buddy, random(0.36, 0.58), {happy: 0.55, pops: Math.random() < 0.5 ? 1 : 0, delay: 0.04});
    } else {
+    buddy.idleReach = 0;
     buddy.idleLean = 0;
     buddy.idleTilt = 0;
     buddy.idleEyeY = 0;
    }
-   buddy.nextIdle = elapsed + (eager ? random(1.1, 2.2) : random(2.1, 4.2));
+   buddy.nextIdle = elapsed + (eager ? random(1.0, 2.0) : random(1.9, 3.8));
   }
 
   if (elapsed >= buddy.nextBlink) {
    buddy.blinkAt = elapsed;
    buddy.doubleBlink = Math.random() < 0.28;
-   buddy.nextBlink = elapsed + random(2.1, 4.6);
+   buddy.nextBlink = elapsed + random(2.0, 4.4);
   }
  }
 
@@ -982,7 +977,7 @@ function setupBuyBuddies(buySheet) {
   if (eager && elapsed >= nextEagerPop) {
    const pick = buddies[Math.floor(Math.random() * buddies.length)];
    spawnPop(pick, 1);
-   nextEagerPop = elapsed + random(0.85, 1.45);
+   nextEagerPop = elapsed + random(0.75, 1.35);
   }
 
   for (const buddy of buddies) {
@@ -991,7 +986,7 @@ function setupBuyBuddies(buySheet) {
    const blinkAge = elapsed - buddy.blinkAt;
    const blink = Math.max(blinkClosure(blinkAge), buddy.doubleBlink ? blinkClosure(blinkAge - 0.16) : 0);
    const happyMode = !!buddy.press || elapsed < buddy.happyUntil;
-   const blush = Math.max(buddy.press ? 1 : 0, happyMode ? 0.85 : 0, eager ? 0.68 : 0);
+   const blush = Math.max(buddy.press ? 1 : 0, happyMode ? 0.88 : 0, eager ? 0.74 : 0);
    paintBuddy(buddy, blink, blush, happyMode);
   }
   frame = requestAnimationFrame(animate);
@@ -999,14 +994,14 @@ function setupBuyBuddies(buySheet) {
 
  function paintStill() {
   for (const buddy of buddies) {
-   buddy.leanX.value = buddy.cfg.baseLean;
-   buddy.tilt.value = buddy.cfg.inward * 4.5;
-   buddy.eyeX.value = buddy.cfg.inward * 0.55;
-   buddy.eyeY.value = 0.04;
+   buddy.reach.value = 0;
+   buddy.leanX.value = 0;
+   buddy.pivotTilt.value = 0;
+   buddy.eyeX.value = buddy.cfg.inward * 0.3;
+   buddy.eyeY.value = -0.15;
    buddy.squash.value = 0;
    buddy.jiggle.value = 0;
-   buddy.jumpY = 0;
-   paintBuddy(buddy, 0, eager ? 0.6 : 0.1, false);
+   paintBuddy(buddy, 0, eager ? 0.6 : 0.12, false);
   }
  }
 
@@ -1022,12 +1017,12 @@ function setupBuyBuddies(buySheet) {
  }
 
  for (const buddy of buddies) {
-  buddy.el.addEventListener('pointerdown', event => {
+  buddy.shape.addEventListener('pointerdown', event => {
    if (motion.matches || !event.isPrimary || event.button !== 0) return;
    const rect = buddy.svg.getBoundingClientRect();
-   const relX = rect.width ? ((event.clientX - rect.left) / rect.width - 0.5) * 2 : 0;
-   buddy.press = {pointerId: event.pointerId, bias: clamp(relX, -1, 1)};
-   buddy.pendingHop = null;
+   const relY = rect.height ? ((event.clientY - rect.top) / rect.height - 0.5) * 2 : 0;
+   buddy.press = {pointerId: event.pointerId, bias: clamp(relY * buddy.cfg.inward, -1, 1)};
+   buddy.pendingBounce = null;
    buddy.queuedBounces = 0;
    buddy.happyUntil = Math.max(buddy.happyUntil, elapsed + 0.5);
   });
@@ -1062,12 +1057,12 @@ function setupBuyBuddies(buySheet) {
  document.addEventListener('visibilitychange', syncAnimation);
  motion.addEventListener('change', syncAnimation);
 
- // 监听表单聚焦：两只团子凑过来一起盯着你当前填写的栏位
  buySheet.addEventListener('focusin', event => {
   const target = event.target.closest('input, button');
   if (!target) return;
   focusTargetEl = target;
   focusUntil = performance.now() + 6000;
+  for (const buddy of buddies) buddy.idleReach = Math.max(buddy.idleReach, 18);
  });
  buySheet.addEventListener('focusout', () => {
   focusUntil = performance.now() + 450;
@@ -1080,9 +1075,9 @@ function setupBuyBuddies(buySheet) {
    eager = !!flag;
    for (const buddy of buddies) buddy.el.classList.toggle('is-eager', eager);
    if (eager && !motion.matches) {
-    nextEagerPop = elapsed + 0.28;
+    nextEagerPop = elapsed + 0.24;
     for (const [idx, buddy] of buddies.entries()) {
-     triggerBounce(buddy, 0.44, {happy: 0, pops: 1, delay: idx * 0.09});
+     triggerBounce(buddy, 0.54, {happy: 0, pops: 2, delay: idx * 0.08});
     }
    }
   },
@@ -1093,17 +1088,18 @@ function setupBuyBuddies(buySheet) {
    }
    if (type === 'nod') {
     for (const [idx, buddy] of buddies.entries()) {
-     triggerBounce(buddy, 0.36, {happy: 0.5, pops: idx === 0 ? 1 : 0, delay: idx * 0.08});
+     triggerBounce(buddy, 0.44, {happy: 0.55, pops: idx === 0 ? 2 : 1, delay: idx * 0.08});
     }
    } else if (type === 'cheer') {
     for (const [idx, buddy] of buddies.entries()) {
      buddy.queuedBounces = 1;
-     triggerBounce(buddy, 1.05, {happy: 1.35, pops: 4, delay: idx * 0.09});
+     buddy.nextQueueAt = elapsed + 0.36 + idx * 0.08;
+     triggerBounce(buddy, 1.18, {happy: 1.45, pops: 5, delay: idx * 0.08});
     }
    } else if (type === 'remind') {
     for (const buddy of buddies) {
      buddy.confusedUntil = elapsed + 1.2;
-     buddy.jiggle.velocity += -buddy.cfg.inward * 3.8;
+     buddy.jiggle.velocity += -buddy.cfg.inward * 4.8;
     }
    }
   },
