@@ -304,7 +304,7 @@ function setupDango(hero) {
   const gaze = aimed ?? idleGaze(step);
   wasAiming = aimed !== null;
   advancePose(gaze, index === null ? 0 : 1, step);
-  const seen = angles.findIndex(angle => Math.abs(eyeAngle.value - angle) < 11);
+  const seen = angles.findIndex(angle => Math.abs(eyeAngle.value - angle) < 13);
   highlight(seen === -1 ? null : seen);
 
   if (elapsed >= nextBlink) startBlink(elapsed, Math.random() < .28);
