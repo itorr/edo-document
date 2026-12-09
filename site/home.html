@@ -278,35 +278,33 @@
     <div class="showcase-header">
       <div>
         <h2 id="showcase-title">实机演示精选</h2>
-        <p class="showcase-lead">点按下方分类，逐屏看看绘动用起来是什么样。</p>
+        <p class="showcase-lead">切换分类，直接看绘动的真实界面。</p>
       </div>
       <div class="showcase-tabs" role="tablist" aria-label="实机演示分类">
-        <button type="button" role="tab" id="sc-tab-0" aria-selected="true" aria-controls="sc-panel-0" data-sc-tab="0">面捕与表情</button>
-        <button type="button" role="tab" id="sc-tab-1" aria-selected="false" aria-controls="sc-panel-1" data-sc-tab="1">省显存不卡</button>
-        <button type="button" role="tab" id="sc-tab-2" aria-selected="false" aria-controls="sc-panel-2" data-sc-tab="2">曲线与图层</button>
-        <button type="button" role="tab" id="sc-tab-3" aria-selected="false" aria-controls="sc-panel-3" data-sc-tab="3">直播与出图</button>
-        <button type="button" role="tab" id="sc-tab-4" aria-selected="false" aria-controls="sc-panel-4" data-sc-tab="4">配色与扩展</button>
+        <button type="button" role="tab" id="sc-tab-0" aria-selected="true" aria-controls="sc-panel-0" data-sc-tab="0">模型与表情</button>
+        <button type="button" role="tab" id="sc-tab-1" aria-selected="false" aria-controls="sc-panel-1" data-sc-tab="1">连接面捕</button>
+        <button type="button" role="tab" id="sc-tab-2" aria-selected="false" aria-controls="sc-panel-2" data-sc-tab="2">手感精调</button>
+        <button type="button" role="tab" id="sc-tab-3" aria-selected="false" aria-controls="sc-panel-3" data-sc-tab="3">直播与设置</button>
       </div>
     </div>
 
     <div class="showcase-stage">
       <div class="showcase-panel" id="sc-panel-0" role="tabpanel" aria-labelledby="sc-tab-0" data-sc-panel="0">
         <div class="showcase-info">
-          <p class="showcase-step">01 / 05</p>
-          <h3>连上就能动，表情随手切</h3>
-          <p class="showcase-summary">电脑摄像头和 iPhone 都能直接用，常用表情绑热键就能切。</p>
+          <h3>角色与表情，随手切换</h3>
+          <p class="showcase-summary">集中管理模型和表情热键，也能单独显隐或调色部件。</p>
           <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
             <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
-              <strong>表情控制台</strong><span>一键切表情和动作</span>
+              <strong>表情控制台</strong><span>一键切表情与动作</span>
             </button>
             <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
-              <strong>面捕连接</strong><span>自动连手机，低延迟防抖</span>
+              <strong>模型库</strong><span>多只角色随时换</span>
             </button>
             <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
-              <strong>iPhone 端</strong><span>手机实时看距离和帧率</span>
+              <strong>图层管理</strong><span>单独藏饰品与调色</span>
             </button>
           </div>
-          <a class="landing-link showcase-doc" href="/docs/tracking/">看面捕连接指南 →</a>
+          <a class="landing-link showcase-doc" href="/docs/models/">看模型与表情说明 →</a>
         </div>
         <div class="showcase-viewport" data-deck-count="3">
           <div class="screen-deck">
@@ -314,10 +312,10 @@
               <img src="/assets/screens/screen-home.png" width="720" height="1092" loading="eager" decoding="async" alt="绘动控制台实机界面：展示当前模型、表情快捷键与动作触发列表。">
             </figure>
             <figure class="screen-card" data-shot-card="1" data-pos="next">
-              <img src="/assets/screens/screen-mocap-connect.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动面捕连接实机界面：支持普通摄像头与 iPhone ARKit 自动发现连接和低延迟平滑。">
+              <img src="/assets/screens/screen-library.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动模型库实机界面：支持导入模型、扫描目录与点击切换不同角色。">
             </figure>
-            <figure class="screen-card is-phone" data-shot-card="2" data-pos="prev">
-              <img src="/assets/screens/screen-ios.png" width="560" height="1140" loading="lazy" decoding="async" alt="iPhone 绘动面捕实拍画面：实时显示人脸位置提示、帧率与面部网格。">
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
+              <img src="/assets/screens/screen-layers.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动图层管理实机界面：支持点选部件、分组显隐与乘色屏幕色调色。">
             </figure>
           </div>
           <div class="deck-bar">
@@ -330,52 +328,56 @@
 
       <div class="showcase-panel" id="sc-panel-1" role="tabpanel" aria-labelledby="sc-tab-1" data-sc-panel="1" hidden>
         <div class="showcase-info">
-          <p class="showcase-step">02 / 05</p>
-          <h3>画质不打折，显存省七成</h3>
-          <p class="showcase-summary">打开模型优化，大型模型显存可从 1365 MiB 降到 341 MiB，边播边玩也稳。</p>
-          <ul class="showcase-facts" aria-label="实测参考数据">
-            <li><strong>省约 75%</strong><span>大型模型显存</span></li>
-            <li><strong>54.9 MiB</strong><span>常规待机占用</span></li>
-            <li><strong>~93 ms</strong><span>缓存二次加载</span></li>
-          </ul>
-          <div class="showcase-shots" role="group" aria-label="本组实机画面">
+          <h3>摄像头与 iPhone，连上就动</h3>
+          <p class="showcase-summary">自动发现手机并开启低延迟防抖，说话也能自然带口型。</p>
+          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
             <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
-              <strong>优化与物理设置</strong><span>一键开优化，纹理和物理独立控</span>
+              <strong>面捕连接</strong><span>摄像头与手机快速直连</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
+              <strong>iPhone 端</strong><span>实时查看距离与帧率</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
+              <strong>语音口型</strong><span>麦克风驱动更自然</span>
             </button>
           </div>
-          <a class="landing-link showcase-doc" href="/docs/settings/">看性能与设置 →</a>
+          <a class="landing-link showcase-doc" href="/docs/tracking/">看面捕连接指南 →</a>
         </div>
-        <div class="showcase-viewport" data-deck-count="1">
+        <div class="showcase-viewport" data-deck-count="3">
           <div class="screen-deck">
             <figure class="screen-card" data-shot-card="0" data-pos="active">
-              <img src="/assets/screens/screen-settings-perf.png" width="720" height="1117" loading="lazy" decoding="async" alt="绘动设置实机界面：展示自动启动面捕、优化模型加载、纹理分辨率与物理帧率强度设置。">
+              <img src="/assets/screens/screen-mocap-connect.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动面捕连接实机界面：支持普通摄像头与 iPhone ARKit 自动发现连接和低延迟平滑。">
+            </figure>
+            <figure class="screen-card is-phone" data-shot-card="1" data-pos="next">
+              <img src="/assets/screens/screen-ios.png" width="560" height="1140" loading="lazy" decoding="async" alt="iPhone 绘动面捕实拍画面：实时显示人脸位置提示、帧率与面部网格。">
+            </figure>
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
+              <img src="/assets/screens/screen-mocap-voice.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动语音辅助与运动扩展实机界面：支持麦克风嘴型驱动、噪声门与张口比例调节。">
             </figure>
           </div>
-          <div class="deck-bar is-single">
-            <span class="deck-caption">实机界面 · 优化与物理设置</span>
+          <div class="deck-bar">
+            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
+            <span class="deck-caption" aria-live="polite">1 / 3 · 面捕连接</span>
+            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
           </div>
         </div>
       </div>
 
       <div class="showcase-panel" id="sc-panel-2" role="tabpanel" aria-labelledby="sc-tab-2" data-sc-panel="2" hidden>
         <div class="showcase-info">
-          <p class="showcase-step">03 / 05</p>
-          <h3>手感与图层，都能细细调</h3>
-          <p class="showcase-summary">平滑效果、响应曲线和部件显隐分开管，换新模型不用从头重调。</p>
+          <h3>动作跟手，曲线随手调</h3>
+          <p class="showcase-summary">实时看平滑波形，拖一下响应曲线就能调出顺手手感。</p>
           <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
             <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
-              <strong>平滑波形</strong><span>实时对比平滑前后的变化</span>
+              <strong>平滑波形</strong><span>实时对比平滑前后</span>
             </button>
             <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
-              <strong>曲线弹窗</strong><span>柔和或灵敏，拖一下就能看</span>
-            </button>
-            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
-              <strong>图层管理</strong><span>单独藏眼镜、发卡，还能调色</span>
+              <strong>响应曲线</strong><span>柔和灵敏拖一下就看</span>
             </button>
           </div>
-          <a class="landing-link showcase-doc" href="/docs/binding/">看调参说明 →</a>
+          <a class="landing-link showcase-doc" href="/docs/binding/">看转换与绑定说明 →</a>
         </div>
-        <div class="showcase-viewport" data-deck-count="3">
+        <div class="showcase-viewport" data-deck-count="2">
           <div class="screen-deck">
             <figure class="screen-card" data-shot-card="0" data-pos="active">
               <img src="/assets/screens/screen-mocap-convert.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动面捕转换实机界面：展示瞬态平滑双折线波形与各面捕通道实时数值。">
@@ -383,13 +385,10 @@
             <figure class="screen-card" data-shot-card="1" data-pos="next">
               <img src="/assets/screens/screen-curve-modal.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动曲线编辑弹窗实机界面：支持线性、柔和、灵敏预设与中点拖动微调。">
             </figure>
-            <figure class="screen-card" data-shot-card="2" data-pos="prev">
-              <img src="/assets/screens/screen-layers.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动图层管理实机界面：支持点选部件、分组显隐与乘色屏幕色调色。">
-            </figure>
           </div>
           <div class="deck-bar">
             <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
-            <span class="deck-caption" aria-live="polite">1 / 3 · 平滑波形</span>
+            <span class="deck-caption" aria-live="polite">1 / 2 · 平滑波形</span>
             <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
           </div>
         </div>
@@ -397,68 +396,36 @@
 
       <div class="showcase-panel" id="sc-panel-3" role="tabpanel" aria-labelledby="sc-tab-3" data-sc-panel="3" hidden>
         <div class="showcase-info">
-          <p class="showcase-step">04 / 05</p>
-          <h3>透明进 OBS，立绘随手导</h3>
-          <p class="showcase-summary">透明画面直接推给 OBS，平时截原画、导分层图或切换模型都很顺手。</p>
+          <h3>透明进 OBS，省显存还能换色</h3>
+          <p class="showcase-summary">一键推透明画面与出图，开模型优化显存可省约七成。</p>
           <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
             <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
-              <strong>OBS 与导出</strong><span>透明直出、录视频和分层图</span>
+              <strong>OBS 与导出</strong><span>透明直出、录屏与分层图</span>
             </button>
             <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
-              <strong>模型库</strong><span>多只角色放一起，点一下就换</span>
+              <strong>性能与物理</strong><span>模型优化省显存，帧率独立控</span>
+            </button>
+            <button type="button" class="shot-btn" aria-pressed="false" data-shot="2">
+              <strong>多套配色</strong><span>七种主题色一键切换</span>
             </button>
           </div>
-          <a class="landing-link showcase-doc" href="/docs/output/">看输出与导出 →</a>
+          <a class="landing-link showcase-doc" href="/docs/output/">看输出与设置说明 →</a>
         </div>
-        <div class="showcase-viewport" data-deck-count="2">
+        <div class="showcase-viewport" data-deck-count="3">
           <div class="screen-deck">
             <figure class="screen-card" data-shot-card="0" data-pos="active">
               <img src="/assets/screens/screen-settings-output.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动设置输出实机界面：支持 Spout2、一键添加到 OBS、PNG 与分层 TIFF 导出及透明视频录制。">
             </figure>
             <figure class="screen-card" data-shot-card="1" data-pos="next">
-              <img src="/assets/screens/screen-library.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动模型库实机界面：支持导入模型、扫描目录与点击切换不同角色。">
+              <img src="/assets/screens/screen-settings-perf.png" width="720" height="1117" loading="lazy" decoding="async" alt="绘动设置实机界面：展示自动启动面捕、优化模型加载、纹理分辨率与物理帧率强度设置。">
             </figure>
-          </div>
-          <div class="deck-bar">
-            <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
-            <span class="deck-caption" aria-live="polite">1 / 2 · OBS 与导出</span>
-            <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="showcase-panel" id="sc-panel-4" role="tabpanel" aria-labelledby="sc-tab-4" data-sc-panel="4" hidden>
-        <div class="showcase-info">
-          <p class="showcase-step">05 / 05</p>
-          <h3>配色随心换，也能接插件</h3>
-          <p class="showcase-summary">内置七种主题色和麦克风口型，也留好了本机接口，方便接礼物弹幕互动。</p>
-          <ul class="showcase-facts" aria-label="扩展能力概览">
-            <li><strong>7 套配色</strong><span>界面一键换色</span></li>
-            <li><strong>共享内存</strong><span>逐帧读取状态</span></li>
-            <li><strong>本机 WS</strong><span>48991 互动口</span></li>
-          </ul>
-          <div class="showcase-shots" role="group" aria-label="切换本组实机画面">
-            <button type="button" class="shot-btn is-active" aria-pressed="true" data-shot="0">
-              <strong>语音与扩展</strong><span>说话自动带口型，动作更自然</span>
-            </button>
-            <button type="button" class="shot-btn" aria-pressed="false" data-shot="1">
-              <strong>多套配色</strong><span>七种颜色随心换，换套心情</span>
-            </button>
-          </div>
-          <a class="landing-link showcase-doc" href="/docs/api/">看开放接口 →</a>
-        </div>
-        <div class="showcase-viewport" data-deck-count="2">
-          <div class="screen-deck">
-            <figure class="screen-card" data-shot-card="0" data-pos="active">
-              <img src="/assets/screens/screen-mocap-voice.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动语音辅助与运动扩展实机界面：支持麦克风嘴型驱动、噪声门与张口比例调节。">
-            </figure>
-            <figure class="screen-card" data-shot-card="1" data-pos="next">
+            <figure class="screen-card" data-shot-card="2" data-pos="prev">
               <img src="/assets/screens/screen-theme-purple.png" width="720" height="1092" loading="lazy" decoding="async" alt="绘动紫色主题实机控制台界面：展示官方多套界面配色切换效果。">
             </figure>
           </div>
           <div class="deck-bar">
             <button type="button" class="deck-nav" data-deck-step="-1" aria-label="上一张画面">←</button>
-            <span class="deck-caption" aria-live="polite">1 / 2 · 语音与扩展</span>
+            <span class="deck-caption" aria-live="polite">1 / 3 · OBS 与导出</span>
             <button type="button" class="deck-nav" data-deck-step="1" aria-label="下一张画面">→</button>
           </div>
         </div>
