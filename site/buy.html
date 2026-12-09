@@ -1,211 +1,239 @@
 <main id="main" class="edo-buy">
-  <div class="buy-peeks" aria-hidden="false">
-    <div class="buy-buddy is-left" data-buy-buddy="left" role="button" tabindex="0" aria-label="戳一戳左边探头的大团子，让它开心弹弹弹">
-      <svg class="buy-buddy-svg" viewBox="0 0 460 460" width="460" height="460" aria-hidden="true">
-        <defs>
-          <linearGradient id="buy-dango-body-left" x1="0.3" y1="0" x2="0.7" y2="1">
-            <stop offset="0" class="buddy-body-top"/>
-            <stop offset="0.52" class="buddy-body-mid"/>
-            <stop offset="1" class="buddy-body-bottom"/>
-          </linearGradient>
-          <linearGradient id="buy-dango-eye-left" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" class="dango-eye-light"/>
-            <stop offset="1" class="dango-eye-dark"/>
-          </linearGradient>
-          <linearGradient id="buy-dango-gloss-left" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.88"/>
-            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g class="buddy-pivot" transform="translate(72 268) rotate(44)">
+  <div class="buy-stage">
+    <div class="buy-buddy-lane buy-buddy-lane-left">
+      <div class="buy-buddy is-left" data-buy-buddy="left" role="button" tabindex="0" aria-label="戳一戳左边的小团子">
+        <svg class="buy-buddy-svg" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+          <defs>
+            <radialGradient id="buy-dango-body-left" cx="42%" cy="28%" r="74%" fx="38%" fy="22%">
+              <stop offset="0" class="buddy-body-top"/>
+              <stop offset="0.48" class="buddy-body-mid"/>
+              <stop offset="0.86" class="buddy-body-bottom"/>
+              <stop offset="1" class="buddy-body-rim"/>
+            </radialGradient>
+            <linearGradient id="buy-dango-eye-left" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" class="dango-eye-light"/>
+              <stop offset="1" class="dango-eye-dark"/>
+            </linearGradient>
+            <radialGradient id="buy-dango-shadow-left">
+              <stop offset="0" class="dango-crease-stop" stop-opacity="0.2"/>
+              <stop offset="0.58" class="dango-crease-stop" stop-opacity="0.08"/>
+              <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="buy-dango-crease-left">
+              <stop offset="0" class="dango-crease-stop" stop-opacity="0.34"/>
+              <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="buy-dango-gloss-left" cx="50%" cy="35%" r="60%">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.32"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="buddy-shadow" cx="164" cy="272" rx="96" ry="15" fill="url(#buy-dango-shadow-left)"/>
+          <ellipse class="buddy-contact-left" cx="118" cy="269" rx="34" ry="5.6" fill="url(#buy-dango-crease-left)"/>
+          <ellipse class="buddy-contact-right" cx="210" cy="269" rx="34" ry="5.6" fill="url(#buy-dango-crease-left)"/>
           <g class="buddy-body-group">
             <path class="buddy-shape" fill="url(#buy-dango-body-left)"
-              d="M 0 -178 C 118 -178 194 -94 194 26 C 194 120 156 196 126 248 L -126 248 C -156 196 -194 120 -194 26 C -194 -94 -118 -178 0 -178 Z"/>
-            <ellipse class="buddy-gloss" cx="-54" cy="-114" rx="46" ry="17" transform="rotate(-22 -54 -114)" fill="url(#buy-dango-gloss-left)"/>
+              d="M 164 114 C 219 114 260 156 260 209 C 260 248 240 268 214 268 L 114 268 C 88 268 68 248 68 209 C 68 156 109 114 164 114 Z"/>
+            <ellipse class="buddy-gloss" cx="132" cy="146" rx="32" ry="14" transform="rotate(-18 132 146)" fill="url(#buy-dango-gloss-left)"/>
             <g class="buddy-face">
-              <g transform="translate(-88 -6) rotate(7)">
-                <ellipse class="buddy-cheek" rx="23" ry="13.5"/>
+              <g transform="translate(118 206) rotate(6)">
+                <ellipse class="buddy-cheek" rx="15" ry="9"/>
               </g>
-              <g transform="translate(88 -6) rotate(-7)">
-                <ellipse class="buddy-cheek" rx="23" ry="13.5"/>
+              <g transform="translate(216 204) rotate(-6)">
+                <ellipse class="buddy-cheek" rx="15" ry="9"/>
               </g>
               <g class="buddy-eyes-open">
-                <g transform="translate(-44 -42)">
+                <g transform="translate(144 184)">
                   <g class="buddy-eye">
-                    <ellipse rx="20" ry="31" fill="url(#buy-dango-eye-left)"/>
+                    <ellipse rx="13.5" ry="20.5" fill="url(#buy-dango-eye-left)"/>
                     <g class="buddy-glint">
-                      <ellipse cx="6.2" cy="-11.2" rx="6.0" ry="8.4" transform="rotate(-14 6.2 -11.2)" fill="#fffafc"/>
-                      <circle cx="-5.4" cy="10.6" r="3.2" fill="#fffafc" opacity="0.58"/>
-                      <path class="buddy-sparkle" d="M 4.6 -22.0 L 7.8 -13.2 L 16.6 -10.0 L 7.8 -6.8 L 4.6 2.0 L 1.4 -6.8 L -7.4 -10.0 L 1.4 -13.2 Z" fill="#ffffff"/>
+                      <ellipse cx="4.2" cy="-7.6" rx="4.2" ry="5.6" transform="rotate(-14 4.2 -7.6)" fill="#fffafc"/>
+                      <circle cx="-3.6" cy="7.2" r="2.1" fill="#fffafc" opacity="0.55"/>
+                      <path class="buddy-sparkle" d="M 3.2 -14.8 L 5.2 -9.0 L 11.0 -7.0 L 5.2 -5.0 L 3.2 0.8 L 1.2 -5.0 L -4.6 -7.0 L 1.2 -9.0 Z" fill="#ffffff"/>
                     </g>
                   </g>
                 </g>
-                <g transform="translate(44 -42)">
+                <g transform="translate(196 184)">
                   <g class="buddy-eye">
-                    <ellipse rx="20" ry="31" fill="url(#buy-dango-eye-left)"/>
+                    <ellipse rx="13.5" ry="20.5" fill="url(#buy-dango-eye-left)"/>
                     <g class="buddy-glint">
-                      <ellipse cx="6.2" cy="-11.2" rx="6.0" ry="8.4" transform="rotate(-14 6.2 -11.2)" fill="#fffafc"/>
-                      <circle cx="-5.4" cy="10.6" r="3.2" fill="#fffafc" opacity="0.58"/>
-                      <path class="buddy-sparkle" d="M 4.6 -22.0 L 7.8 -13.2 L 16.6 -10.0 L 7.8 -6.8 L 4.6 2.0 L 1.4 -6.8 L -7.4 -10.0 L 1.4 -13.2 Z" fill="#ffffff"/>
+                      <ellipse cx="4.2" cy="-7.6" rx="4.2" ry="5.6" transform="rotate(-14 4.2 -7.6)" fill="#fffafc"/>
+                      <circle cx="-3.6" cy="7.2" r="2.1" fill="#fffafc" opacity="0.55"/>
+                      <path class="buddy-sparkle" d="M 3.2 -14.8 L 5.2 -9.0 L 11.0 -7.0 L 5.2 -5.0 L 3.2 0.8 L 1.2 -5.0 L -4.6 -7.0 L 1.2 -9.0 Z" fill="#ffffff"/>
                     </g>
                   </g>
                 </g>
               </g>
               <g class="buddy-eyes-happy" opacity="0">
-                <path d="M -64 -38 Q -44 -60 -24 -38" fill="none" stroke-width="7.6" stroke-linecap="round"/>
-                <path d="M 24 -38 Q 44 -60 64 -38" fill="none" stroke-width="7.6" stroke-linecap="round"/>
+                <path d="M 131 186 Q 144 172 157 186" fill="none" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M 183 186 Q 196 172 209 186" fill="none" stroke-width="5.2" stroke-linecap="round"/>
               </g>
-              <path class="buddy-mouth" d="M -16 -14 Q -8 -3 0 -14 Q 8 -3 16 -14" fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+              <path class="buddy-mouth" d="M 162 200 Q 166.5 206 171 200 Q 175.5 206 180 200" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
             </g>
           </g>
           <g class="buddy-pops" aria-hidden="true"></g>
-        </g>
-      </svg>
+        </svg>
+      </div>
     </div>
 
-    <div class="buy-buddy is-right" data-buy-buddy="right" role="button" tabindex="0" aria-label="戳一戳右边探头的大团子，让它开心弹弹弹">
-      <svg class="buy-buddy-svg" viewBox="0 0 460 460" width="460" height="460" aria-hidden="true">
-        <defs>
-          <linearGradient id="buy-dango-body-right" x1="0.7" y1="0" x2="0.3" y2="1">
-            <stop offset="0" class="buddy-body-top"/>
-            <stop offset="0.52" class="buddy-body-mid"/>
-            <stop offset="1" class="buddy-body-bottom"/>
-          </linearGradient>
-          <linearGradient id="buy-dango-eye-right" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" class="dango-eye-light"/>
-            <stop offset="1" class="dango-eye-dark"/>
-          </linearGradient>
-          <linearGradient id="buy-dango-gloss-right" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff" stop-opacity="0.88"/>
-            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g class="buddy-pivot" transform="translate(388 274) rotate(-44)">
-          <g class="buddy-body-group">
-            <path class="buddy-shape" fill="url(#buy-dango-body-right)"
-              d="M 0 -170 C 122 -170 200 -88 200 28 C 200 122 162 198 130 248 L -130 248 C -162 198 -200 122 -200 28 C -200 -88 -122 -170 0 -170 Z"/>
-            <ellipse class="buddy-gloss" cx="56" cy="-106" rx="46" ry="17" transform="rotate(22 56 -106)" fill="url(#buy-dango-gloss-right)"/>
-            <g class="buddy-face">
-              <g transform="translate(-90 -2) rotate(7)">
-                <ellipse class="buddy-cheek" rx="23.5" ry="13.8"/>
-              </g>
-              <g transform="translate(90 -2) rotate(-7)">
-                <ellipse class="buddy-cheek" rx="23.5" ry="13.8"/>
-              </g>
-              <g class="buddy-eyes-open">
-                <g transform="translate(-45 -38)">
-                  <g class="buddy-eye">
-                    <ellipse rx="19.5" ry="30" fill="url(#buy-dango-eye-right)"/>
-                    <g class="buddy-glint">
-                      <ellipse cx="-6.0" cy="-11.0" rx="5.8" ry="8.2" transform="rotate(-14 -6.0 -11.0)" fill="#fffafc"/>
-                      <circle cx="5.2" cy="10.2" r="3.1" fill="#fffafc" opacity="0.58"/>
-                      <path class="buddy-sparkle" d="M -4.6 -21.5 L -1.4 -13.0 L 7.2 -9.8 L -1.4 -6.6 L -4.6 2.0 L -7.8 -6.6 L -16.4 -9.8 L -7.8 -13.0 Z" fill="#ffffff"/>
-                    </g>
-                  </g>
-                </g>
-                <g transform="translate(45 -38)">
-                  <g class="buddy-eye">
-                    <ellipse rx="19.5" ry="30" fill="url(#buy-dango-eye-right)"/>
-                    <g class="buddy-glint">
-                      <ellipse cx="-6.0" cy="-11.0" rx="5.8" ry="8.2" transform="rotate(-14 -6.0 -11.0)" fill="#fffafc"/>
-                      <circle cx="5.2" cy="10.2" r="3.1" fill="#fffafc" opacity="0.58"/>
-                      <path class="buddy-sparkle" d="M -4.6 -21.5 L -1.4 -13.0 L 7.2 -9.8 L -1.4 -6.6 L -4.6 2.0 L -7.8 -6.6 L -16.4 -9.8 L -7.8 -13.0 Z" fill="#ffffff"/>
-                    </g>
-                  </g>
-                </g>
-              </g>
-              <g class="buddy-eyes-happy" opacity="0">
-                <path d="M -65 -34 Q -45 -56 -25 -34" fill="none" stroke-width="7.6" stroke-linecap="round"/>
-                <path d="M 25 -34 Q 45 -56 65 -34" fill="none" stroke-width="7.6" stroke-linecap="round"/>
-              </g>
-              <path class="buddy-mouth" d="M -16 -10 Q -8 1 0 -10 Q 8 1 16 -10" fill="none" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
-            </g>
-          </g>
-          <g class="buddy-pops" aria-hidden="true"></g>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <section class="buy-sheet" aria-labelledby="buy-title" data-buy-root>
-    <header class="buy-head">
-      <div class="buy-product">
-        <img src="/assets/logo.png" width="48" height="48" alt="">
-        <div>
-          <h1 id="buy-title">绘动 <em>Windows 版</em></h1>
-          <p class="buy-sub">购买后注册码发至邮箱，打开绘动即可激活。</p>
-        </div>
-      </div>
-      <div class="buy-price" data-buy-slot="price" aria-label="价格">
-        <strong class="buy-price-now">¥69</strong>
-        <del class="buy-price-origin">¥138</del>
-        <span class="buy-price-tag">5折</span>
-      </div>
-    </header>
-
-    <div class="buy-form" data-buy-slot="form">
-      <div class="buy-block" data-buy-slot="email">
-        <label class="buy-label" for="buy-email">邮箱</label>
-        <div class="buy-inline">
-          <input id="buy-email" class="buy-input" type="email" inputmode="email" autocomplete="email" placeholder="输入用于接收注册码的邮箱" data-buy-email>
-          <button type="button" class="buy-btn-soft" data-buy-email-confirm>确认</button>
-        </div>
-      </div>
-
-      <div class="buy-block" data-buy-slot="platforms">
-        <div class="buy-label-row">
-          <span class="buy-label">绑定平台与昵称</span>
-          <span class="buy-hint">至少选择一个平台，填写昵称</span>
-        </div>
-        <div class="platform-pills" role="group" aria-label="选择直播平台" data-buy-platforms>
-          <button type="button" class="platform-pill is-selected" aria-pressed="true" data-platform="B 站">B 站</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="抖音">抖音</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="快手">快手</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="小红书">小红书</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="斗鱼">斗鱼</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="虎牙">虎牙</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="微信视频号">微信视频号</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="Twitch">Twitch</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="YouTube">YouTube</button>
-          <button type="button" class="platform-pill" aria-pressed="false" data-platform="其他">其他</button>
-        </div>
-
-        <div class="binding-list" data-buy-bindings aria-live="polite">
-          <div class="binding-row" data-binding-platform="B 站">
-            <span class="binding-platform">B 站</span>
-            <input class="binding-nick" type="text" placeholder="填写该平台昵称" aria-label="B 站 昵称">
-            <button type="button" class="binding-remove" data-remove-platform="B 站">移除</button>
+    <section class="buy-sheet" aria-labelledby="buy-title" data-buy-root>
+      <header class="buy-head">
+        <div class="buy-product">
+          <img src="/assets/logo.png" width="48" height="48" alt="">
+          <div>
+            <h1 id="buy-title">绘动 <em>Windows 版</em></h1>
+            <p class="buy-sub">购买后注册码发至邮箱，打开绘动即可激活。</p>
           </div>
         </div>
-      </div>
+        <div class="buy-price" data-buy-slot="price" aria-label="价格">
+          <strong class="buy-price-now">¥69</strong>
+          <del class="buy-price-origin">¥138</del>
+          <span class="buy-price-tag">5折</span>
+        </div>
+      </header>
 
-      <div class="buy-block" data-buy-slot="coupon">
-        <label class="buy-label" for="buy-coupon">优惠码（选填）</label>
-        <div class="buy-inline">
-          <input id="buy-coupon" class="buy-input" type="text" autocomplete="off" placeholder="如有优惠码请在此输入" data-buy-coupon>
-          <button type="button" class="buy-btn-soft" data-buy-coupon-apply>应用</button>
+      <div class="buy-form" data-buy-slot="form">
+        <div class="buy-block" data-buy-slot="email">
+          <label class="buy-label" for="buy-email">邮箱</label>
+          <div class="buy-inline">
+            <input id="buy-email" class="buy-input" type="email" inputmode="email" autocomplete="email" placeholder="输入用于接收注册码的邮箱" data-buy-email>
+            <button type="button" class="buy-btn-soft" data-buy-email-confirm>确认</button>
+          </div>
+        </div>
+
+        <div class="buy-block" data-buy-slot="platforms">
+          <div class="buy-label-row">
+            <span class="buy-label">绑定平台与昵称</span>
+            <span class="buy-hint">至少选择一个平台，填写昵称</span>
+          </div>
+          <div class="platform-pills" role="group" aria-label="选择直播平台" data-buy-platforms>
+            <button type="button" class="platform-pill is-selected" aria-pressed="true" data-platform="B 站">B 站</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="抖音">抖音</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="快手">快手</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="小红书">小红书</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="斗鱼">斗鱼</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="虎牙">虎牙</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="微信视频号">微信视频号</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="Twitch">Twitch</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="YouTube">YouTube</button>
+            <button type="button" class="platform-pill" aria-pressed="false" data-platform="其他">其他</button>
+          </div>
+
+          <div class="binding-list" data-buy-bindings aria-live="polite">
+            <div class="binding-row" data-binding-platform="B 站">
+              <span class="binding-platform">B 站</span>
+              <input class="binding-nick" type="text" placeholder="填写该平台昵称" aria-label="B 站 昵称">
+              <button type="button" class="binding-remove" data-remove-platform="B 站">移除</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="buy-block" data-buy-slot="coupon">
+          <label class="buy-label" for="buy-coupon">优惠码（选填）</label>
+          <div class="buy-inline">
+            <input id="buy-coupon" class="buy-input" type="text" autocomplete="off" placeholder="如有优惠码请在此输入" data-buy-coupon>
+            <button type="button" class="buy-btn-soft" data-buy-coupon-apply>应用</button>
+          </div>
+        </div>
+
+        <div class="buy-checkout" data-buy-slot="checkout">
+          <div class="buy-pay-actions" data-buy-actions>
+            <button type="button" class="buy-btn-primary" data-buy-submit>立即购买</button>
+            <button type="button" class="buy-btn-soft" data-buy-resume hidden>继续付款</button>
+          </div>
+          <p class="buy-feedback" data-buy-status aria-live="polite">官网支付接口接入中，暂未正式开放下单。</p>
         </div>
       </div>
 
-      <div class="buy-checkout" data-buy-slot="checkout">
-        <div class="buy-pay-actions" data-buy-actions>
-          <button type="button" class="buy-btn-primary" data-buy-submit>立即购买</button>
-          <button type="button" class="buy-btn-soft" data-buy-resume hidden>继续付款</button>
-        </div>
-        <p class="buy-feedback" data-buy-status aria-live="polite">官网支付接口接入中，暂未正式开放下单。</p>
+      <aside class="buy-license" aria-labelledby="buy-license-title">
+        <h2 id="buy-license-title">授权声明</h2>
+        <ul>
+          <li>正式版购买后长期有效。</li>
+          <li>安装后打开绘动，输入邮件中的注册码即可使用。</li>
+          <li>重新下载或改绑平台时，填写购买邮箱，点击「确认」。</li>
+        </ul>
+        <p class="buy-license-links"><a href="/docs/quickstart/">快速开始</a> · <a href="/docs/terms/">使用声明</a></p>
+      </aside>
+    </section>
+
+    <div class="buy-buddy-lane buy-buddy-lane-right">
+      <div class="buy-buddy is-right" data-buy-buddy="right" role="button" tabindex="0" aria-label="戳一戳右边的小团子">
+        <svg class="buy-buddy-svg" viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+          <defs>
+            <radialGradient id="buy-dango-body-right" cx="58%" cy="28%" r="74%" fx="62%" fy="22%">
+              <stop offset="0" class="buddy-body-top"/>
+              <stop offset="0.48" class="buddy-body-mid"/>
+              <stop offset="0.86" class="buddy-body-bottom"/>
+              <stop offset="1" class="buddy-body-rim"/>
+            </radialGradient>
+            <linearGradient id="buy-dango-eye-right" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" class="dango-eye-light"/>
+              <stop offset="1" class="dango-eye-dark"/>
+            </linearGradient>
+            <radialGradient id="buy-dango-shadow-right">
+              <stop offset="0" class="dango-crease-stop" stop-opacity="0.2"/>
+              <stop offset="0.58" class="dango-crease-stop" stop-opacity="0.08"/>
+              <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="buy-dango-crease-right">
+              <stop offset="0" class="dango-crease-stop" stop-opacity="0.34"/>
+              <stop offset="1" class="dango-crease-stop" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="buy-dango-gloss-right" cx="50%" cy="35%" r="60%">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+              <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.32"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="buddy-shadow" cx="156" cy="272" rx="98" ry="15" fill="url(#buy-dango-shadow-right)"/>
+          <ellipse class="buddy-contact-left" cx="108" cy="269" rx="35" ry="5.6" fill="url(#buy-dango-crease-right)"/>
+          <ellipse class="buddy-contact-right" cx="204" cy="269" rx="35" ry="5.6" fill="url(#buy-dango-crease-right)"/>
+          <g class="buddy-body-group">
+            <path class="buddy-shape" fill="url(#buy-dango-body-right)"
+              d="M 156 124 C 214 124 256 163 256 213 C 256 250 236 268 209 268 L 103 268 C 76 268 56 250 56 213 C 56 163 98 124 156 124 Z"/>
+            <ellipse class="buddy-gloss" cx="188" cy="154" rx="30" ry="13" transform="rotate(17 188 154)" fill="url(#buy-dango-gloss-right)"/>
+            <g class="buddy-face">
+              <g transform="translate(104 209) rotate(6)">
+                <ellipse class="buddy-cheek" rx="15.5" ry="9.2"/>
+              </g>
+              <g transform="translate(202 211) rotate(-6)">
+                <ellipse class="buddy-cheek" rx="15.5" ry="9.2"/>
+              </g>
+              <g class="buddy-eyes-open">
+                <g transform="translate(124 189)">
+                  <g class="buddy-eye">
+                    <ellipse rx="13" ry="19.5" fill="url(#buy-dango-eye-right)"/>
+                    <g class="buddy-glint">
+                      <ellipse cx="-3.6" cy="-7.2" rx="4.1" ry="5.5" transform="rotate(-14 -3.6 -7.2)" fill="#fffafc"/>
+                      <circle cx="3.8" cy="6.8" r="2.1" fill="#fffafc" opacity="0.55"/>
+                      <path class="buddy-sparkle" d="M -3.0 -14.2 L -1.0 -8.5 L 4.7 -6.5 L -1.0 -4.5 L -3.0 1.2 L -5.0 -4.5 L -10.7 -6.5 L -5.0 -8.5 Z" fill="#ffffff"/>
+                    </g>
+                  </g>
+                </g>
+                <g transform="translate(176 189)">
+                  <g class="buddy-eye">
+                    <ellipse rx="13" ry="19.5" fill="url(#buy-dango-eye-right)"/>
+                    <g class="buddy-glint">
+                      <ellipse cx="-3.6" cy="-7.2" rx="4.1" ry="5.5" transform="rotate(-14 -3.6 -7.2)" fill="#fffafc"/>
+                      <circle cx="3.8" cy="6.8" r="2.1" fill="#fffafc" opacity="0.55"/>
+                      <path class="buddy-sparkle" d="M -3.0 -14.2 L -1.0 -8.5 L 4.7 -6.5 L -1.0 -4.5 L -3.0 1.2 L -5.0 -4.5 L -10.7 -6.5 L -5.0 -8.5 Z" fill="#ffffff"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <g class="buddy-eyes-happy" opacity="0">
+                <path d="M 111 191 Q 124 177 137 191" fill="none" stroke-width="5.2" stroke-linecap="round"/>
+                <path d="M 163 191 Q 176 177 189 191" fill="none" stroke-width="5.2" stroke-linecap="round"/>
+              </g>
+              <path class="buddy-mouth" d="M 141 205 Q 145.5 211 150 205 Q 154.5 211 159 205" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+            </g>
+          </g>
+          <g class="buddy-pops" aria-hidden="true"></g>
+        </svg>
       </div>
     </div>
-
-    <aside class="buy-license" aria-labelledby="buy-license-title">
-      <h2 id="buy-license-title">授权声明</h2>
-      <ul>
-        <li>正式版购买后长期有效。</li>
-        <li>安装后打开绘动，输入邮件中的注册码即可使用。</li>
-        <li>重新下载或改绑平台时，填写购买邮箱，点击「确认」。</li>
-      </ul>
-      <p class="buy-license-links"><a href="/docs/quickstart/">快速开始</a> · <a href="/docs/terms/">使用声明</a></p>
-    </aside>
-  </section>
+  </div>
 
   <div class="home-themes"><span aria-hidden="true">网站配色</span><fieldset><legend class="sr-only">网站配色</legend><label data-color="pink" title="樱花粉"><input type="radio" name="theme" value="pink" checked aria-label="樱花粉"><span></span></label><label data-color="purple" title="浅紫"><input type="radio" name="theme" value="purple" aria-label="浅紫"><span></span></label><label data-color="blue" title="晴空蓝"><input type="radio" name="theme" value="blue" aria-label="晴空蓝"><span></span></label><label data-color="green" title="薄荷绿"><input type="radio" name="theme" value="green" aria-label="薄荷绿"><span></span></label></fieldset></div>
 </main>
